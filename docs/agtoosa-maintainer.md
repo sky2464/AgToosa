@@ -89,7 +89,7 @@ Common helpers (see the library for the full set):
 | `agtoosa_live_version [root]` | Current `AGTOOSA_VERSION` from `agtoosa.sh` (preferred for “live” pins) |
 | `ship_regression_readme_hero_release` / `ship_regression_readme_install_ref` | README badge vs `--ref` install pin rows |
 
-**Tags:** Ship-wave test titles include `@regression` (e.g. `DEV-074 @regression SR-001: …`). Those tests are **outside** the curated PR smoke filter in `scripts/test-fast.sh` and CI `validate`. Run them before release or when touching ship regression:
+**Tags:** Ship-wave test titles include `@regression` (e.g. `DEV-074 @regression SR-001: …`). Those tests are **outside** the PR smoke filter in `scripts/test-fast.sh` and CI `validate`. Run them before release or when touching ship regression:
 
 ```bash
 bats tests/agtoosa.bats -f '@regression'              # full ship-regression wave
@@ -311,20 +311,20 @@ Do **not** advance MINOR for every small story. Update Project Charter **Milesto
 
 ## Fast validation and CI smoke scope
 
-PR CI (`.github/workflows/ci.yml` → job `validate`) and local maintainer loops share the same **curated** generator smoke filter — not every `@smoke`-tagged test in `tests/agtoosa.bats`.
+PR CI (`.github/workflows/ci.yml` → job `validate`) and local maintainer loops share the same generator smoke filter, `@smoke` (DEV-153: 70 fast tests, ~20s sequential). Slow and ship-wave tests live in the `@regression` tier.
 
 | Command | What it runs |
 |---------|----------------|
 | `bash scripts/test-fast.sh` | Version parity (`agtoosa.sh`, `agtoosa.ps1`, `packaging/npm/package.json`), template completeness (`agtoosa.sh --list-template-files`), Product Truth (`scripts/product-truth.py` + `tests/product-truth.bats` when Python is available), then the curated smoke filter below. **Local BCL smokes need** `pip install -r .github/requirements-dev.txt` **(jsonschema)** — CI installs this before bats; without it, BCL-002+ fail with `jsonschema required` |
 | `bats tests/agtoosa.bats -f '@smoke (BCL\|PN\|WP2\|ACC\|NET\|PSP\|CORE)'` | ~20 tests covering BCL scenario corpus, Product Truth (PN), WP2, ACC, NET, PSP, and CORE invariants — same filter as CI step **Run generator smoke tests** |
-| `bats tests/agtoosa.bats -f '@smoke'` | Full smoke tag set (~230 tests); slower; use before release or when changing smoke tagging |
+| `bats tests/agtoosa.bats -f '@smoke'` | The fast smoke tier (~70 tests, ~20s) — the same filter CI and `test-fast.sh` run |
 | `bats tests/agtoosa.bats -f 'DEV-XXX'` | Story- or prefix-scoped regression |
 | `bats tests/agtoosa.bats -f '@regression'` | Ship-wave SR tests (version matrix via TSV; not in curated CI smoke) |
 | `bats tests/agtoosa.bats -f 'DEV-152\|BCP-'` | DEV-152 consolidation contract (pin count, `@regression` tagging, TSV lib) |
 
-**Pitfall:** `-f '@smoke'` alone is **not** what CI runs. CI and `scripts/test-fast.sh` use the **curated** regex above (interim #146; full `@smoke` tiering is DEV-153). Unscoped `-f '@smoke'` (~230 tests) is for pre-ship validation; day-to-day work should prefer `bash scripts/test-fast.sh` or the curated filter.
+**Tiers (DEV-153):** `@smoke` = fast PR gate (≤75 tests, <300ms each, one per lane group); `@regression` = ship-wave SR tests and slow integration tests (>2s), run on pushes to `main` and before release; untagged = full-suite only (`bats tests/agtoosa.bats`). When adding a test, tag it `@smoke` only if it is fast and guards a core lane; keep the `@smoke` count ≤75. See `docs/AgToosa_TestPlan.md`.
 
-**CI `validate` vs `test-fast.sh`:** Both run template completeness and the curated smoke filter. PR CI (`.github/workflows/ci.yml` → job `validate`) also runs ShellCheck on `agtoosa.sh`, `bootstrap.sh`, and `lib/*.sh`; blocks legacy one-file README install snippets; validates **optional** template paths from `OPTIONAL_TEMPLATE_FILES` in `lib/config.sh`; and checks bash ↔ PowerShell version parity only (not `packaging/npm/package.json`). `test-fast.sh` adds npm version parity and skips ShellCheck, README guard, and optional-template steps. A green local `test-fast.sh` does not imply a green `validate` job — push or run ShellCheck locally before generator shell changes.
+**CI `validate` vs `test-fast.sh`:** Both run template completeness and the `@smoke` filter. PR CI (`.github/workflows/ci.yml` → job `validate`) also runs ShellCheck on `agtoosa.sh`, `bootstrap.sh`, and `lib/*.sh`; blocks legacy one-file README install snippets; validates **optional** template paths from `OPTIONAL_TEMPLATE_FILES` in `lib/config.sh`; and checks bash ↔ PowerShell version parity only (not `packaging/npm/package.json`). `test-fast.sh` adds npm version parity and skips ShellCheck, README guard, and optional-template steps. A green local `test-fast.sh` does not imply a green `validate` job — push or run ShellCheck locally before generator shell changes.
 
 | Check | CI `validate` | `scripts/test-fast.sh` |
 |-------|---------------|------------------------|
@@ -374,7 +374,7 @@ AgToosa shipped on a `5.3.x` line, then renumbered to `0.3.x` (see `CHANGELOG.md
 
 ## Validation
 
-- During development and PR iterations, run `bash scripts/test-fast.sh` or the curated smoke filter (`bats tests/agtoosa.bats -f '@smoke (BCL|PN|WP2|ACC|NET|PSP|CORE)'`), or targeted story coverage (`bats tests/agtoosa.bats -f 'DEV-XXX'`). Reserve unscoped `-f '@smoke'` and full `bats tests/agtoosa.bats` (1,290+ tests) for pre-release validation.
+- During development and PR iterations, run `bash scripts/test-fast.sh` or the smoke filter (`bats tests/agtoosa.bats -f '@smoke'`), or targeted story coverage (`bats tests/agtoosa.bats -f 'DEV-XXX'`). Reserve unscoped `-f '@smoke'` and full `bats tests/agtoosa.bats` (1,290+ tests) for pre-release validation.
 - Use narrow `bash agtoosa.sh --help`, `--version`, `--list-template-files`, or `--update` checks when they directly cover the touched surface.
 - After touching verifier or maintain helpers: `bash agtoosa.sh --verify .` and `bash docs/agtoosa-verify.sh --strict` on this repo. Use `--doctor` against a generated fixture (doctor checks `Docs/`, not maintainer `docs/`).
 - After changing `lib/maintain.sh` uninstall paths: run focused bats (`-f "DEV-073"` or `-f "UN"`) before the full suite.

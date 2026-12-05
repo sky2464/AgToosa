@@ -4585,7 +4585,7 @@ _dag_deps_valid() {
   done
 }
 
-@test "DEV-045 DAG-003: disjoint ownership accepted; overlap requires sequential fallback @smoke" {
+@test "DEV-045 DAG-003: disjoint ownership accepted; overlap requires sequential fallback" {
   local root="$BATS_TEST_DIRNAME/.."
   local f
   # Positive fixture: disjoint paths in the same wave
@@ -4632,7 +4632,7 @@ _dag_deps_valid() {
   done
 }
 
-@test "DEV-045 DAG-005: Handoff exports selected-wave Work Packages section @smoke" {
+@test "DEV-045 DAG-005: Handoff exports selected-wave Work Packages section" {
   local root="$BATS_TEST_DIRNAME/.."
   local f
   for f in "$root/docs/AgToosa_Handoff.md" "$root/template/Docs/AgToosa_Handoff.md"; do
@@ -4675,7 +4675,7 @@ _dag_deps_valid() {
     "$root/docs/AgToosa_Team_Trust_Roadmap.md"
 }
 
-@test "DEV-045 DAG-007: dual-path wiring and dogfood DAG evidence @smoke" {
+@test "DEV-045 DAG-007: dual-path wiring and dogfood DAG evidence" {
   local root="$BATS_TEST_DIRNAME/.."
   local f tp
   for f in \
@@ -4765,7 +4765,7 @@ _dag_deps_valid() {
   done
 }
 
-@test "DEV-046 WT-004: Import requires clean status, verification, merge_order, then cleanup @smoke" {
+@test "DEV-046 WT-004: Import requires clean status, verification, merge_order, then cleanup" {
   local root="$BATS_TEST_DIRNAME/.."
   local f
   for f in "$root/docs/AgToosa_Import.md" "$root/template/Docs/AgToosa_Import.md"; do
@@ -4803,7 +4803,7 @@ _dag_deps_valid() {
   ! grep -qiE 'Worktree|worktree|git worktree' "$root/template/Docs/AgToosa_AgentCapability.md"
 }
 
-@test "DEV-046 WT-006: config registration, dual-path cross-links, no DEV-055 edits @smoke" {
+@test "DEV-046 WT-006: config registration, dual-path cross-links, no DEV-055 edits" {
   local root="$BATS_TEST_DIRNAME/.."
   local f tp
   # Dual-path guide present
@@ -8140,7 +8140,7 @@ SPIKE_DEV081="$BATS_TEST_DIRNAME/../docs/spikes/DEV-081-local-dx-validation.md"
   grep -qi 'CLI fallback' "$f"
 }
 
-@test "DEV-081 DXV-004: CI template gap evidence @smoke" {
+@test "DEV-081 DXV-004: CI template gap evidence" {
   [ -f "$SPIKE_DEV081" ]
   local f="$SPIKE_DEV081"
   grep -qi 'CI template' "$f"
@@ -8151,7 +8151,7 @@ SPIKE_DEV081="$BATS_TEST_DIRNAME/../docs/spikes/DEV-081-local-dx-validation.md"
   grep -qi 'copy-only\|copy only' "$f"
 }
 
-@test "DEV-081 DXV-005: three independent DX decisions @smoke" {
+@test "DEV-081 DXV-005: three independent DX decisions" {
   [ -f "$SPIKE_DEV081" ]
   local f="$SPIKE_DEV081"
   grep -qE '(?i)thin native wrapper.*\*\*(adopt|defer|reject)\*\*' "$f"
@@ -8212,7 +8212,7 @@ f15_run_checker() {
   AGTOOSA_LAUNCH_ROOT="$root" bash "$root/scripts/check-launch-readiness.sh" "$@"
 }
 
-@test "DEV-078 @smoke F15-001: current first-15 pins match the canonical version" {
+@test "DEV-078 F15-001: current first-15 pins match the canonical version" {
   local script_ver
   script_ver="$(grep -m1 'AGTOOSA_VERSION=' "$SCRIPT" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')"
   local first15="$BATS_TEST_DIRNAME/../docs/examples/first-15-minutes.md"
@@ -8431,7 +8431,7 @@ EOF
   done
 }
 
-@test "DEV-075 @smoke ADP-007: security guide enforces least-privilege documentation" {
+@test "DEV-075 ADP-007: security guide enforces least-privilege documentation" {
   local guide="$BATS_TEST_DIRNAME/../docs/guides/security-sensitive-projects.md"
   [ -f "$guide" ]
   grep -q "redact" "$guide"
@@ -8523,7 +8523,7 @@ site076_jekyll_build() {
   return 127
 }
 
-@test "DEV-076 @smoke SITE-001: Pages build reads canonical docs directly" {
+@test "DEV-076 SITE-001: Pages build reads canonical docs directly" {
   local root="$BATS_TEST_DIRNAME/.."
   local config="$root/docs/_config.yml"
   local wf="$root/.github/workflows/docs-pages-proof.yml"
@@ -8602,7 +8602,7 @@ site076_jekyll_build() {
   grep -q "/AgToosa/" "$outdir/index.html"
 }
 
-@test "DEV-076 @smoke SITE-005: Representative canonical pages render" {
+@test "DEV-076 SITE-005: Representative canonical pages render" {
   local root="$BATS_TEST_DIRNAME/.."
   local outdir
   outdir="$(mktemp -d "${BATS_TEST_TMPDIR}/site076-render.XXXXXX")"
@@ -8736,7 +8736,7 @@ SPIKE_DEV082="$BATS_TEST_DIRNAME/../docs/spikes/DEV-082"
     "$BATS_TEST_DIRNAME/../packaging/npm" 2>/dev/null
 }
 
-@test "DEV-082 HSV-005: fail-closed failure matrix @smoke" {
+@test "DEV-082 HSV-005: fail-closed failure matrix" {
   local f="$SPIKE_DEV082/failure-matrix.md"
   [ -f "$f" ]
   grep -qi 'absent\|missing.*signature' "$f"
@@ -8761,7 +8761,7 @@ SPIKE_DEV082="$BATS_TEST_DIRNAME/../docs/spikes/DEV-082"
   grep -qi 'default' "$d"
 }
 
-@test "DEV-082 HSV-007: authorized rollback and restoration @smoke" {
+@test "DEV-082 HSV-007: authorized rollback and restoration" {
   local f="$SPIKE_DEV082/rollback-runbook.md"
   [ -f "$f" ]
   grep -qi 'authorization\|authorize\|break-glass\|break glass' "$f"
@@ -8834,7 +8834,7 @@ oss_public_surfaces() {
   grep -qi 'include\|before asking\|steps to reproduce\|operating system\|environment' "$oss_support"
 }
 
-@test "DEV-084 @smoke OSS-003: best-effort no-SLA language" {
+@test "DEV-084 OSS-003: best-effort no-SLA language" {
   [ -f "$oss_support" ]
   [ -f "$oss_security" ]
   grep -qi 'best.?effort\|best effort' "$oss_support"
@@ -8861,7 +8861,7 @@ oss_public_surfaces() {
   grep -qi 'does not\|no.*grant\|does not grant' "$oss_support"
 }
 
-@test "DEV-084 @smoke OSS-005: open-source feature parity" {
+@test "DEV-084 OSS-005: open-source feature parity" {
   [ -f "$oss_support" ]
   grep -qi 'regardless of sponsorship\|same public.*feature\|no sponsor-only\|not gated by sponsorship\|ungated\|equal.*feature' "$oss_support"
   local f
@@ -9006,7 +9006,7 @@ oss_public_surfaces() {
   done
 }
 
-@test "DEV-079 @smoke VCA-008: Maintained gate is immutable-pinned and least privilege" {
+@test "DEV-079 VCA-008: Maintained gate is immutable-pinned and least privilege" {
   local root="$BATS_TEST_DIRNAME/.."
   local f
   for f in \
@@ -9105,7 +9105,7 @@ MET_CASE_MIRROR="$BATS_TEST_DIRNAME/../docs/AgToosa_CaseStudy.template.md"
   done
 }
 
-@test "DEV-083 MET-004: install success definition @smoke" {
+@test "DEV-083 MET-004: install success definition" {
   local f
   for f in "$MET_KIT_TEMPLATE" "$MET_KIT_MIRROR"; do
     [ -f "$f" ]
@@ -9201,7 +9201,7 @@ MET_CASE_MIRROR="$BATS_TEST_DIRNAME/../docs/AgToosa_CaseStudy.template.md"
   done
 }
 
-@test "DEV-083 MET-010: metrics kit inventory and mirror contract @smoke" {
+@test "DEV-083 MET-010: metrics kit inventory and mirror contract" {
   local root="$BATS_TEST_DIRNAME/.."
   [ -f "$MET_KIT_TEMPLATE" ]
   [ -f "$MET_KIT_MIRROR" ]
@@ -9257,7 +9257,7 @@ MET_CASE_MIRROR="$BATS_TEST_DIRNAME/../docs/AgToosa_CaseStudy.template.md"
   [ "$count" -eq 5 ]
 }
 
-@test "DEV-080 @smoke OPP-002: Catalog Manifest Conformance" {
+@test "DEV-080 OPP-002: Catalog Manifest Conformance" {
   local root="$BATS_TEST_DIRNAME/.."
   local pack
   for pack in official-web official-api official-infra; do
@@ -9377,7 +9377,7 @@ PY
   rm -rf "$queue_dir" "$project_dir"
 }
 
-@test "DEV-080 @smoke OPP-007: Infrastructure Security Pack Safe Install" {
+@test "DEV-080 OPP-007: Infrastructure Security Pack Safe Install" {
   local fixture="$BATS_TEST_DIRNAME/fixtures/registry-packs/official-infra"
   [ -d "$fixture" ]
   [ -f "$fixture/Docs/official-infra-workflow.md" ]
@@ -9585,7 +9585,7 @@ _auth_help_adapters() {
   done < <(_auth_help_adapters "$root")
 }
 
-@test "DEV-077 @smoke AUTH-007: Authoring links fail closed on drift" {
+@test "DEV-077 AUTH-007: Authoring links fail closed on drift" {
   local root="$BATS_TEST_DIRNAME/.."
   [ -f "$root/docs/extension-authoring-guide.md" ]
   [ -f "$root/docs/registry-pack-authoring.md" ]
@@ -9844,7 +9844,7 @@ _vfj_assert_schema_fields() {
   ' >/dev/null
 }
 
-@test "DEV-088 @smoke VFJ-001: Verifier JSON mode emits valid document" {
+@test "DEV-088 VFJ-001: Verifier JSON mode emits valid document" {
   run bash "$BATS_TEST_DIRNAME/../docs/agtoosa-verify.sh" --root "$BATS_TEST_DIRNAME/.." --format json
   [ "$status" -eq 0 ]
   echo "$output" | jq -e . >/dev/null
@@ -10026,7 +10026,7 @@ prf_assert_manifest_markers_in_file() {
   done < <(jq -r '.workflow_commands[], .artifact_markers[]' "$(prf_manifest)")
 }
 
-@test "DEV-086 @smoke PRF-001: README has one primary proof CTA" {
+@test "DEV-086 PRF-001: README has one primary proof CTA" {
   local readme="$BATS_TEST_DIRNAME/../README.md"
   local marker fold
   marker="$(prf_manifest_field readme_primary_cta_marker)"
@@ -10146,7 +10146,7 @@ prf_assert_manifest_markers_in_file() {
   [[ "$output" == *"$(prf_manifest_field first15_verify_heading)"* ]]
 }
 
-@test "DEV-086 @smoke PRF-006: Launch gate extends proof-journey checks" {
+@test "DEV-086 PRF-006: Launch gate extends proof-journey checks" {
   local checker="$BATS_TEST_DIRNAME/../scripts/check-launch-readiness.sh"
   grep -q 'check_proof_journey_consistency' "$checker"
 
@@ -10368,7 +10368,7 @@ rmh_readme_body_lines() {
   ! grep -A 40 'if \(\$Update\)' "$f" | grep -q 'Install-Files \$UpdatePath'
 }
 
-@test "DEV-105 @smoke PSP-004: PS1 update dispatches bash and bumps version marker" {
+@test "DEV-105 PSP-004: PS1 update dispatches bash and bumps version marker" {
   command -v pwsh >/dev/null 2>&1 || skip "pwsh not installed"
 
   local project="$TEST_PROJECT/ps-maintain-update"
@@ -10432,7 +10432,7 @@ PY
   [[ "$output" == *"emit_plan_json"* ]]
 }
 
-@test "DEV-090 @smoke PLN-002: Install dry-run uses plan engine categories" {
+@test "DEV-090 PLN-002: Install dry-run uses plan engine categories" {
   mkdir -p "$TEST_PROJECT"
   printf 'user-only content no agtoosa markers\n' > "$TEST_PROJECT/CLAUDE.md"
   run bash -c "printf '$TEST_PROJECT\n3\n' | bash '$SCRIPT' --dry-run"
@@ -10456,7 +10456,7 @@ PY
   grep -q "STALE" "$TEST_PROJECT/Docs/AgToosa_Agent.md"
 }
 
-@test "DEV-090 @smoke PLN-004: JSON dry-run emits parseable plan document" {
+@test "DEV-090 @regression PLN-004: JSON dry-run emits parseable plan document" {
   local json_out
   json_out="$(_pln_install_json_plan "$TEST_PROJECT" claude)"
   echo "$json_out" | jq -e '.schema_version == "plan-result-v1" and .operation == "install" and (.actions | type == "array") and (.actions | length) > 0' >/dev/null
@@ -10561,7 +10561,7 @@ PY
   grep -q "framework-supply-chain-threat-model.md" "$pack"
 }
 
-@test "DEV-097 @smoke FST-004: Signing described as optional soft-warn only" {
+@test "DEV-097 FST-004: Signing described as optional soft-warn only" {
   local f="$BATS_TEST_DIRNAME/../docs/security/framework-supply-chain-threat-model.md"
   [ -f "$f" ]
   grep -qiE 'soft-warn|optional.*minisign|minisign.*optional|DEV-054' "$f"
@@ -10721,7 +10721,7 @@ PY
   [ "$(cat "$proj/Docs/x.md")" = "same-content" ]
 }
 
-@test "DEV-092 @smoke TAP-004: Second identical apply zero delta" {
+@test "DEV-092 TAP-004: Second identical apply zero delta" {
   local root="$BATS_TEST_DIRNAME/.."
   local proj="$TEST_PROJECT"
   mkdir -p "$proj/Docs"
@@ -10844,7 +10844,7 @@ PY
   ! [[ "$output" == *state.json* ]]
 }
 
-@test "DEV-093 @smoke STF-003: Lock platforms and packs reconcile after apply" {
+@test "DEV-093 STF-003: Lock platforms and packs reconcile after apply" {
   local root="$BATS_TEST_DIRNAME/.."
   local proj="$TEST_PROJECT"
   mkdir -p "$proj/Docs" "$proj/.agtoosa"
@@ -10923,7 +10923,7 @@ PY
   [ -f "$proj/.agtoosa/state.json" ]
 }
 
-@test "DEV-093 @smoke STF-005: Pack SHA mismatch aborts before state write" {
+@test "DEV-093 STF-005: Pack SHA mismatch aborts before state write" {
   local root="$BATS_TEST_DIRNAME/.."
   local proj="$TEST_PROJECT"
   mkdir -p "$proj/Docs" "$proj/.agtoosa"
@@ -11096,7 +11096,7 @@ PY
 
 # ── DEV-100: Shared JSON output for catalog plan/info (JIO-001–JIO-007) ───────
 
-@test "DEV-100 @smoke JIO-001: Catalog plan emits DEV-090 JSON schema" {
+@test "DEV-100 JIO-001: Catalog plan emits DEV-090 JSON schema" {
   local fixtures="$BATS_TEST_DIRNAME/fixtures/catalog"
   local registry
   registry="$(cat "$fixtures/registry.json")"
@@ -11123,7 +11123,7 @@ PY
   echo "$json_out" | jq -e '.schema_version == "plan-result-v1" and (.actions | type == "array") and (.actions | length) == 0' >/dev/null
 }
 
-@test "DEV-100 @smoke JIO-002: Dry-run plan matches catalog plan schema shape" {
+@test "DEV-100 @regression JIO-002: Dry-run plan matches catalog plan schema shape" {
   local fixtures="$BATS_TEST_DIRNAME/fixtures/catalog"
   local root="$BATS_TEST_DIRNAME/.."
   local registry catalog_json dry_json
@@ -11198,7 +11198,7 @@ PY
   ! echo "$output" | grep -q '^{'
 }
 
-@test "DEV-100 @smoke JIO-004: JSON stdout contains no ANSI escapes" {
+@test "DEV-100 JIO-004: JSON stdout contains no ANSI escapes" {
   local fixtures="$BATS_TEST_DIRNAME/fixtures/catalog"
   local registry plan_out info_out
   registry="$(cat "$fixtures/registry.json")"
@@ -11654,7 +11654,7 @@ _mwz_seed_major() {
   cp "$fx/orphan-AgToosa_LegacyRemoved.md" "$proj/Docs/AgToosa_LegacyRemoved.md"
 }
 
-@test "DEV-091 @smoke MWZ-001: MAJOR update blocked without accept-breaking" {
+@test "DEV-091 MWZ-001: MAJOR update blocked without accept-breaking" {
   _mwz_seed_major "$TEST_PROJECT"
   local before
   before="$(shasum "$TEST_PROJECT/Docs/AgToosa_Agent.md" | awk '{print $1}')"
@@ -11666,7 +11666,7 @@ _mwz_seed_major() {
   [ ! -d "$TEST_PROJECT/.agtoosa/rollback" ] || [ -z "$(ls -A "$TEST_PROJECT/.agtoosa/rollback" 2>/dev/null || true)" ]
 }
 
-@test "DEV-091 @smoke MWZ-002: Dry-run plan uses DEV-090 action categories" {
+@test "DEV-091 MWZ-002: Dry-run plan uses DEV-090 action categories" {
   _mwz_seed_major "$TEST_PROJECT"
   run bash "$(_mwz_major_script)" --update --dry-run "$TEST_PROJECT"
   [ "$status" -eq 0 ]
@@ -11678,7 +11678,7 @@ _mwz_seed_major() {
   [[ "$output" == *"[DRY RUN]"* || "$output" == *"No changes"* ]]
 }
 
-@test "DEV-091 @smoke MWZ-003: Apply writes timestamped rollback manifest" {
+@test "DEV-091 @regression MWZ-003: Apply writes timestamped rollback manifest" {
   _mwz_seed_major "$TEST_PROJECT"
   run bash "$(_mwz_major_script)" --update --accept-breaking "$TEST_PROJECT"
   [ "$status" -eq 0 ]
@@ -11708,7 +11708,7 @@ _mwz_seed_major() {
   [ "$(cat "$TEST_PROJECT/Docs/.agtoosa-version")" = "$(_mwz_major_to_ver)" ]
 }
 
-@test "DEV-091 @smoke MWZ-006: Dry-run makes no writes" {
+@test "DEV-091 MWZ-006: Dry-run makes no writes" {
   _mwz_seed_major "$TEST_PROJECT"
   local before after
   before="$(find "$TEST_PROJECT" -type f -print0 | sort -z | xargs -0 shasum | shasum | awk '{print $1}')"
@@ -12030,7 +12030,7 @@ nav098_link_exists() {
   [ -f "$docs/agtoosa-maintainer.md" ]
 }
 
-@test "DEV-098 @smoke NAV-008: Static Site Regression" {
+@test "DEV-098 NAV-008: Static Site Regression" {
   local root="$BATS_TEST_DIRNAME/.."
   local docs="$root/docs"
   local index="$docs/index.md"
@@ -12627,7 +12627,7 @@ pv096_run() {
   grep -q "scripts/validate-official-packs.sh" "$wf"
 }
 
-@test "DEV-096 @smoke PV-002: Manifest Validation Gate" {
+@test "DEV-096 PV-002: Manifest Validation Gate" {
   local validator
   validator="$(pv096_validator)"
   [ -f "$validator" ]
@@ -12805,7 +12805,7 @@ _rcl_fingerprint_tree() {
   )
 }
 
-@test "DEV-104 @smoke RCL-001: Confirmation Required" {
+@test "DEV-104 @regression RCL-001: Confirmation Required" {
   run bash "$SCRIPT" --path "$TEST_PROJECT" --platforms claude --yes < /dev/null
   [ "$status" -eq 0 ]
   [ -f "$TEST_PROJECT/Docs/AgToosa_Agent.md" ]
@@ -12853,7 +12853,7 @@ _rcl_fingerprint_tree() {
   grep -q 'custom-agent-body' "$archive_root/Docs/AgToosa_Agent.md"
 }
 
-@test "DEV-104 @smoke RCL-003: Fresh Regeneration" {
+@test "DEV-104 @regression RCL-003: Fresh Regeneration" {
   run bash "$SCRIPT" --path "$TEST_PROJECT" --platforms claude --yes < /dev/null
   [ "$status" -eq 0 ]
 
@@ -12877,7 +12877,7 @@ _rcl_fingerprint_tree() {
   rm -rf "$ref"
 }
 
-@test "DEV-104 @smoke RCL-004: Lock File Rewritten" {
+@test "DEV-104 @regression RCL-004: Lock File Rewritten" {
   run bash "$SCRIPT" --path "$TEST_PROJECT" --platforms claude --yes < /dev/null
   [ "$status" -eq 0 ]
 
@@ -13038,7 +13038,7 @@ _rcl_fingerprint_tree() {
   ! grep -qiE 'official-web.*official-react.*(same|overlap|alias)|rename.*official-web.*official-react' "$inv"
 }
 
-@test "DEV-095 @smoke OPE-003: New Pack Manifest Conformance" {
+@test "DEV-095 OPE-003: New Pack Manifest Conformance" {
   local root="$BATS_TEST_DIRNAME/.."
   local pack
   for pack in official-react official-security; do
@@ -13138,7 +13138,7 @@ PY
   rm -rf "$queue_dir" "$project_dir"
 }
 
-@test "DEV-095 @smoke OPE-007: Security Pack Safe Install" {
+@test "DEV-095 OPE-007: Security Pack Safe Install" {
   local fixture="$BATS_TEST_DIRNAME/fixtures/registry-packs/official-security"
   [ -d "$fixture" ]
   [ -f "$fixture/Docs/official-security-workflow.md" ]
@@ -13324,7 +13324,7 @@ PY
   done
 }
 
-@test "DEV-107 @smoke ORB-003: Spec Build Review Ship reference Orchestration Brain step 0" {
+@test "DEV-107 ORB-003: Spec Build Review Ship reference Orchestration Brain step 0" {
   local root="$BATS_TEST_DIRNAME/.."
   local f
   for f in \
@@ -13387,7 +13387,7 @@ PY
   grep -q "Orchestration Brain" "$root/docs/guides/subagent-heavy-workflows.md"
 }
 
-@test "DEV-107 @smoke ORB-008: config inventory registers AgToosa_Orchestration.md" {
+@test "DEV-107 ORB-008: config inventory registers AgToosa_Orchestration.md" {
   local root="$BATS_TEST_DIRNAME/.."
   run bash "$root/agtoosa.sh" --list-template-files
   [ "$status" -eq 0 ]
@@ -13464,7 +13464,7 @@ PY
   grep -q "tasks N/M" "$root/docs/AgToosa_Agent.md"
 }
 
-@test "DEV-109 @smoke LNS-003: agtoosa.sh --status-line wired and run_status_line exists" {
+@test "DEV-109 LNS-003: agtoosa.sh --status-line wired and run_status_line exists" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q "run_status_line" "$root/lib/maintain.sh"
   run bash "$root/agtoosa.sh" --help
@@ -13475,34 +13475,34 @@ PY
   [[ "$output" =~ ^SYNC: ]]
 }
 
-@test "DEV-109 @smoke LNS-004: agtoosa.ps1 -StatusLine parity" {
+@test "DEV-109 LNS-004: agtoosa.ps1 -StatusLine parity" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q '\$StatusLine' "$root/agtoosa.ps1"
   grep -q '\-StatusLine' "$root/agtoosa.ps1"
   grep -q '\-\-status-line' "$root/agtoosa.ps1"
 }
 
-@test "DEV-109 @smoke LNS-005: SPEC-FORMAT documents Clarity tags" {
+@test "DEV-109 LNS-005: SPEC-FORMAT documents Clarity tags" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q "needs-interview" "$root/docs/SPEC-FORMAT.md"
   grep -q "sa-ready" "$root/docs/SPEC-FORMAT.md"
   grep -q "Clarity" "$root/template/Docs/Master-Plan.md"
 }
 
-@test "DEV-109 @smoke LNS-006: Spec.md defines multi-spec intake" {
+@test "DEV-109 LNS-006: Spec.md defines multi-spec intake" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q "Multi-spec intake" "$root/docs/AgToosa_Spec.md"
   grep -q "intake:small" "$root/docs/AgToosa_Spec.md"
   grep -q "intake:large" "$root/docs/AgToosa_Spec.md"
 }
 
-@test "DEV-109 @smoke LNS-007: Spec blocks finalize while needs-interview" {
+@test "DEV-109 LNS-007: Spec blocks finalize while needs-interview" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q "needs-interview" "$root/docs/AgToosa_Spec.md"
   grep -q "N-CI" "$root/docs/AgToosa_Spec.md"
 }
 
-@test "DEV-109 @smoke LNS-008: Spec interview soft cap allows repeating +4" {
+@test "DEV-109 LNS-008: Spec interview soft cap allows repeating +4" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q "+4 extension may repeat" "$root/docs/AgToosa_Spec.md"
   grep -q "+4 may repeat" "$root/docs/AgToosa_Agent.md"
@@ -13569,13 +13569,13 @@ PY
   grep -q 'Intake: soft' "$root/docs/AgToosa_Agent.md"
 }
 
-@test "DEV-110 @smoke INT-003: hard gate blocks product code until confirm" {
+@test "DEV-110 INT-003: hard gate blocks product code until confirm" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'do \*\*not\*\* modify product/implementation code until the user confirms' "$root/docs/AgToosa_Agent.md"
   grep -q 'AgToosa Project Intake' "$root/docs/AgToosa_Agent.md"
 }
 
-@test "DEV-110 @smoke INT-004: destination map includes task review build spec factor-out" {
+@test "DEV-110 INT-004: destination map includes task review build spec factor-out" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q '/agtoosa-task' "$root/docs/AgToosa_Agent.md"
   grep -q '/agtoosa-review' "$root/docs/AgToosa_Agent.md"
@@ -13584,7 +13584,7 @@ PY
   grep -q 'Factor out' "$root/docs/AgToosa_Agent.md"
 }
 
-@test "DEV-110 @smoke INT-005: workflow Standing Corrections and read-before-classify" {
+@test "DEV-110 INT-005: workflow Standing Corrections and read-before-classify" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q '## Standing Corrections' "$root/template/Docs/Context/workflow.md"
   grep -q '## Standing Corrections' "$root/docs/Context/workflow.md"
@@ -13592,34 +13592,34 @@ PY
   grep -qi 'read.*Standing Corrections' "$root/docs/AgToosa_Agent.md"
 }
 
-@test "DEV-110 @smoke INT-006: tiered Master-Plan logging documented" {
+@test "DEV-110 INT-006: tiered Master-Plan logging documented" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'Tiered logging' "$root/docs/AgToosa_Agent.md"
   grep -qi 'soft path' "$root/docs/AgToosa_Agent.md"
   grep -qi 'hard path' "$root/docs/AgToosa_Agent.md"
 }
 
-@test "DEV-110 @smoke INT-007: agtoosa-core alwaysApply true and slash bypass" {
+@test "DEV-110 INT-007: agtoosa-core alwaysApply true and slash bypass" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'alwaysApply: true' "$root/template/.cursor/rules/agtoosa-core.mdc"
   grep -q 'bypasses intake ceremony' "$root/docs/AgToosa_Agent.md"
   grep -q 'Project Intake' "$root/template/.cursor/rules/agtoosa-core.mdc"
 }
 
-@test "DEV-110 @smoke INT-008: Phase Stop preserved intake never auto-chains" {
+@test "DEV-110 INT-008: Phase Stop preserved intake never auto-chains" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'Never\*\* auto-chain Spec' "$root/docs/AgToosa_Agent.md"
   ! grep -q 'auto-run `/agtoosa-build` after' "$root/docs/AgToosa_Agent.md"
 }
 
-@test "DEV-110 @smoke INT-009: Claim Boundary agent-instructed labels" {
+@test "DEV-110 INT-009: Claim Boundary agent-instructed labels" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'agent-instructed' "$root/docs/archived/spec-DEV-110.md"
   grep -q 'agent-instructed' "$root/docs/AgToosa_Agent.md"
   grep -q 'Not a runtime orchestrator' "$root/docs/AgToosa_Agent.md"
 }
 
-@test "DEV-110 @smoke INT-010: DEV-110 backlog after DEV-109 with expedite note" {
+@test "DEV-110 INT-010: DEV-110 backlog after DEV-109 with expedite note" {
   local root="$BATS_TEST_DIRNAME/.."
   local mp="$root/docs/Master-Plan.md"
   grep -q '| DEV-110 |' "$mp"
@@ -14021,7 +14021,7 @@ _cln_seed_project() {
     > "$proj/Docs/agtoosa-lock.json"
 }
 
-@test "DEV-112 @smoke CLN-001: --cleanup --dry-run lists backups without deleting" {
+@test "DEV-112 CLN-001: --cleanup --dry-run lists backups without deleting" {
   _cln_seed_project claude
   echo "backup-body" > "$TEST_PROJECT/CLAUDE.md.bak.20260712-1658"
   run bash "$SCRIPT" --cleanup "$TEST_PROJECT" --dry-run
@@ -14065,7 +14065,7 @@ _cln_seed_project() {
   ! [[ "$output" == *"Context/product.md"* ]]
 }
 
-@test "DEV-112 @smoke CLN-005: --cleanup --yes removes confirmed candidates" {
+@test "DEV-112 CLN-005: --cleanup --yes removes confirmed candidates" {
   _cln_seed_project claude
   echo "backup-body" > "$TEST_PROJECT/CLAUDE.md.bak.20260712-1658"
   cp "$BATS_TEST_DIRNAME/fixtures/migration/orphan-AgToosa_LegacyRemoved.md" \
@@ -14298,7 +14298,7 @@ _cln_seed_project() {
 
 # ── DEV-116: AgToosa Lifecycle Compass (CMP-001–CMP-007) ──────────────────────
 
-@test "DEV-116 @smoke CMP-001: Agent defines Lifecycle Compass preamble with mandatory --status-line" {
+@test "DEV-116 CMP-001: Agent defines Lifecycle Compass preamble with mandatory --status-line" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q "run \*\*AgToosa Lifecycle Compass\*\* after Project Intake" "$root/docs/AgToosa_Agent.md"
   grep -q "run \*\*AgToosa Lifecycle Compass\*\* after Project Intake" "$root/template/Docs/AgToosa_Agent.md"
@@ -14306,7 +14306,7 @@ _cln_seed_project() {
   grep -q "ANCHOR" "$root/docs/AgToosa_Agent.md"
 }
 
-@test "DEV-116 @smoke CMP-002: Semantic intent classes replace NL Intent Map" {
+@test "DEV-116 CMP-002: Semantic intent classes replace NL Intent Map" {
   local root="$BATS_TEST_DIRNAME/.."
   ! grep -q 'Natural Language Intent Map' "$root/docs/AgToosa_Agent.md"
   ! grep -q 'Natural Language Intent Map' "$root/template/Docs/AgToosa_Agent.md"
@@ -14316,14 +14316,14 @@ _cln_seed_project() {
   grep -q "AgToosa Lifecycle Compass" "$root/.cursor/rules/agtoosa-maintainer-core.mdc"
 }
 
-@test "DEV-116 @smoke CMP-003: Branded Compass soft line and bypass documented" {
+@test "DEV-116 CMP-003: Branded Compass soft line and bypass documented" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'Compass: soft' "$root/docs/AgToosa_Agent.md"
   grep -q 'Compass: soft' "$root/template/Docs/AgToosa_Agent.md"
   grep -q 'bypasses Compass ceremony' "$root/docs/AgToosa_Agent.md"
 }
 
-@test "DEV-116 @smoke CMP-004: Hard gate ANCHOR and Quickref/CLAUDE/AGENTS use branding" {
+@test "DEV-116 CMP-004: Hard gate ANCHOR and Quickref/CLAUDE/AGENTS use branding" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'ANCHOR:' "$root/docs/AgToosa_Agent.md"
   grep -q 'Lifecycle Compass' "$root/docs/AgToosa_Quickref.md"
@@ -14472,7 +14472,7 @@ $state_row
 EOF
 }
 
-@test "DEV-117 @smoke CCG-001: explicit Idle cycle passes verifier without G3-idle" {
+@test "DEV-117 CCG-001: explicit Idle cycle passes verifier without G3-idle" {
   local root="$BATS_TEST_DIRNAME/.."
   _ccg_seed_cycle "$TEST_PROJECT" "Idle — awaiting next scoped story"
 
@@ -14482,7 +14482,7 @@ EOF
   [[ "$output" != *"G3-idle"* ]]
 }
 
-@test "DEV-117 @smoke CCG-002: explicit Idle cycle passes strict verifier" {
+@test "DEV-117 CCG-002: explicit Idle cycle passes strict verifier" {
   local root="$BATS_TEST_DIRNAME/.."
   _ccg_seed_cycle "$TEST_PROJECT" "Idle — awaiting next scoped story"
 
@@ -14491,7 +14491,7 @@ EOF
   [[ "$output" != *"G3-idle"* ]]
 }
 
-@test "DEV-117 @smoke CCG-003: unmarked empty cycle retains G3-idle warning" {
+@test "DEV-117 CCG-003: unmarked empty cycle retains G3-idle warning" {
   local root="$BATS_TEST_DIRNAME/.."
   _ccg_seed_cycle "$TEST_PROJECT"
 
@@ -14500,14 +14500,14 @@ EOF
   [[ "$output" == *"G3-idle"* ]]
 }
 
-@test "DEV-117 @smoke CCG-004: Master-Plan contract declares bounded cycle states" {
+@test "DEV-117 CCG-004: Master-Plan contract declares bounded cycle states" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q '| Cycle state | Idle — awaiting next scoped story |' "$root/template/Docs/Master-Plan.md"
   grep -qE '\| Cycle state \| (Active|Idle)' "$root/docs/Master-Plan.md"
   grep -q 'Cycle state.*Active.*Idle' "$root/template/Docs/Master-Plan.md"
 }
 
-@test "DEV-117 @smoke CCG-005: verifier and status mirrors share neutral Idle contract" {
+@test "DEV-117 CCG-005: verifier and status mirrors share neutral Idle contract" {
   local root="$BATS_TEST_DIRNAME/.."
   local verify status_doc
 
@@ -14528,19 +14528,19 @@ EOF
 
 # ── DEV-125: /agtoosa-next Lifecycle Dispatcher (NXT-001–NXT-008) ─────────────
 
-@test "DEV-125 @smoke NXT-001: AgToosa_Next mandates status-line route-hint json" {
+@test "DEV-125 NXT-001: AgToosa_Next mandates status-line route-hint json" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q '\-\-status-line.*\-\-route-hint.*\-\-format json' "$root/template/Docs/AgToosa_Next.md"
   grep -q '\-\-status-line.*\-\-route-hint.*\-\-format json' "$root/docs/AgToosa_Next.md"
 }
 
-@test "DEV-125 @smoke NXT-002: AgToosa_Next documents build approval guard" {
+@test "DEV-125 NXT-002: AgToosa_Next documents build approval guard" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'spec_approved' "$root/template/Docs/AgToosa_Next.md"
   grep -q 'Build before approval' "$root/template/Docs/AgToosa_Next.md"
 }
 
-@test "DEV-125 @smoke NXT-003: AgToosa_Next documents single-phase dispatch" {
+@test "DEV-125 NXT-003: AgToosa_Next documents single-phase dispatch" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'one phase' "$root/template/Docs/AgToosa_Next.md"
   grep -q 'auto-chain' "$root/template/Docs/AgToosa_Next.md"
@@ -14661,7 +14661,7 @@ _rpt_apply_three_file_commit() {
   '
 }
 
-@test "DEV-119 @smoke RPT-001: journal created before first project write" {
+@test "DEV-119 RPT-001: journal created before first project write" {
   local root="$BATS_TEST_DIRNAME/.."
   local proj="$TEST_PROJECT"
   mkdir -p "$proj/Docs"
@@ -14691,7 +14691,7 @@ PY
   [ "$status" -eq 0 ]
 }
 
-@test "DEV-119 @smoke RPT-002: journal records overwrite and create pre-images" {
+@test "DEV-119 RPT-002: journal records overwrite and create pre-images" {
   local root="$BATS_TEST_DIRNAME/.."
   local proj="$TEST_PROJECT"
   mkdir -p "$proj/Docs"
@@ -14725,7 +14725,7 @@ PY
   [ "$status" -eq 0 ]
 }
 
-@test "DEV-119 @smoke RPT-003: late commit failure rolls back and aborts journal" {
+@test "DEV-119 RPT-003: late commit failure rolls back and aborts journal" {
   local root="$BATS_TEST_DIRNAME/.."
   local proj="$TEST_PROJECT"
   mkdir -p "$proj/Docs"
@@ -14779,7 +14779,7 @@ PY
   [ -f "$proj/.agtoosa/state.json" ]
 }
 
-@test "DEV-119 @smoke RPT-005: transaction-recover restores aborted tree" {
+@test "DEV-119 RPT-005: transaction-recover restores aborted tree" {
   local root="$BATS_TEST_DIRNAME/.."
   local proj="$TEST_PROJECT"
   mkdir -p "$proj/Docs"
@@ -14805,7 +14805,7 @@ PY
   [ "$(cat "$proj/Docs/existing.md")" = "old" ]
 }
 
-@test "DEV-119 @smoke RPT-006: second identical apply remains zero delta" {
+@test "DEV-119 RPT-006: second identical apply remains zero delta" {
   local root="$BATS_TEST_DIRNAME/.."
   local proj="$TEST_PROJECT"
   mkdir -p "$proj/Docs"
@@ -14831,7 +14831,7 @@ PY
   [[ "$output" == *"unchanged="* ]]
 }
 
-@test "DEV-119 @smoke RPT-007: injected fail-on middle path triggers rollback" {
+@test "DEV-119 RPT-007: injected fail-on middle path triggers rollback" {
   local root="$BATS_TEST_DIRNAME/.."
   local proj="$TEST_PROJECT"
   mkdir -p "$proj/Docs"
@@ -14921,7 +14921,7 @@ _gig_install_cursor_only() {
   [ "$status" -eq 0 ]
 }
 
-@test "DEV-144 @smoke GIG-001: Clean install creates .gitignore with marker" {
+@test "DEV-144 @regression GIG-001: Clean install creates .gitignore with marker" {
   _gig_install_cursor_only "$TEST_PROJECT"
   [ -f "$TEST_PROJECT/.gitignore" ]
   grep -qF 'BEGIN AgToosa operational' "$TEST_PROJECT/.gitignore"
@@ -14945,7 +14945,7 @@ _gig_install_cursor_only() {
   grep -qF 'BEGIN AgToosa operational' "$TEST_PROJECT/.gitignore"
 }
 
-@test "DEV-144 @smoke GIG-004: Install into repo with no .gitignore creates block" {
+@test "DEV-144 @regression GIG-004: Install into repo with no .gitignore creates block" {
   [ ! -f "$TEST_PROJECT/.gitignore" ]
   _gig_install_cursor_only "$TEST_PROJECT"
   [ -f "$TEST_PROJECT/.gitignore" ]
@@ -15023,7 +15023,7 @@ EOF
   [ "$(grep -cF "$begin" "$TEST_PROJECT/.gitignore")" -eq 1 ]
 }
 
-@test "DEV-144 @smoke GIG-008: DEV-144 filter and test plan documented" {
+@test "DEV-144 GIG-008: DEV-144 filter and test plan documented" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q "DEV-144" "$root/tests/agtoosa.bats"
   grep -q "GIG-" "$root/docs/archived/testplans/AgToosa_TestPlan-DEV-144.md"
@@ -15084,7 +15084,7 @@ EOF
 
 # -- DEV-127 ship regression (SR-001) --------------------------------
 
-@test "DEV-127 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-127 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-127"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -15111,7 +15111,7 @@ EOF
 
 # -- DEV-121 ship regression (SR-001) --------------------------------
 
-@test "DEV-121 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-121 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-121"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -15304,7 +15304,7 @@ EOF
 
 # -- DEV-120: Delivery Proof Fabric (DPF-001–DPF-012) ----------------------------
 
-@test "DEV-120 @smoke DPF-001: Provenance contract defines node and edge types" {
+@test "DEV-120 DPF-001: Provenance contract defines node and edge types" {
   local root="$BATS_TEST_DIRNAME/.."
   local f
   for f in "$root/docs/AgToosa_Evidence_Provenance.md" "$root/template/Docs/AgToosa_Evidence_Provenance.md"; do
@@ -15321,7 +15321,7 @@ EOF
   done
 }
 
-@test "DEV-120 @smoke DPF-002: Proof graph schema exists and valid fixture parses" {
+@test "DEV-120 DPF-002: Proof graph schema exists and valid fixture parses" {
   local root="$BATS_TEST_DIRNAME/.."
   [ -f "$root/data/contracts/proof-graph-v1.schema.json" ]
   run bash -c 'source "'"$root"'/lib/proof.sh"; proof_validate_graph_json "'"$root"'/tests/fixtures/proof-graph/valid-minimal.json"'
@@ -15349,7 +15349,7 @@ EOF
   ! grep -qE 'curl |wget ' "$root/docs/agtoosa-proof-verify.sh"
 }
 
-@test "DEV-120 @smoke DPF-005: local-hash verifies content-of edges" {
+@test "DEV-120 DPF-005: local-hash verifies content-of edges" {
   local root="$BATS_TEST_DIRNAME/.."
   run bash -c 'source "'"$root"'/lib/proof.sh"; proof_sha256_file "'"$root"'/tests/fixtures/proof-graph/artifacts/hello.txt"'
   [ "$status" -eq 0 ]
@@ -15362,7 +15362,7 @@ EOF
   [[ "$output" == *"provider=local-hash"* ]]
 }
 
-@test "DEV-120 @smoke DPF-006: Verify script exits 0 on valid graph and pilot" {
+@test "DEV-120 DPF-006: Verify script exits 0 on valid graph and pilot" {
   local root="$BATS_TEST_DIRNAME/.."
   run bash "$root/docs/agtoosa-proof-verify.sh" \
     --root "$root" \
@@ -15377,7 +15377,7 @@ EOF
   [ "$status" -eq 0 ]
 }
 
-@test "DEV-120 @smoke DPF-007: Verify script fails on hash mismatch" {
+@test "DEV-120 DPF-007: Verify script fails on hash mismatch" {
   local root="$BATS_TEST_DIRNAME/.."
   run bash "$root/docs/agtoosa-proof-verify.sh" \
     --root "$root" \
@@ -15447,7 +15447,7 @@ EOF
 
 # -- DEV-122: Change-Aware Adaptive Delivery (DIA-001–DIA-012) -----------------
 
-@test "DEV-122 @smoke DIA-001: Contract defines rigor matrix and claim boundaries" {
+@test "DEV-122 DIA-001: Contract defines rigor matrix and claim boundaries" {
   local root="$BATS_TEST_DIRNAME/.."
   local f
   for f in "$root/docs/AgToosa_Change_Aware_Delivery.md" "$root/template/Docs/AgToosa_Change_Aware_Delivery.md"; do
@@ -15461,7 +15461,7 @@ EOF
   done
 }
 
-@test "DEV-122 @smoke DIA-002: Drift baseline schema validates fixture" {
+@test "DEV-122 DIA-002: Drift baseline schema validates fixture" {
   local root="$BATS_TEST_DIRNAME/.."
   [ -f "$root/data/contracts/drift-baseline-v1.schema.json" ]
   [ -f "$root/tests/fixtures/drift-assess/baseline-v1.json" ]
@@ -15469,7 +15469,7 @@ EOF
   [ "$status" -eq 0 ]
 }
 
-@test "DEV-122 @smoke DIA-003: Drift assess emits valid report on unchanged fixture" {
+@test "DEV-122 DIA-003: Drift assess emits valid report on unchanged fixture" {
   local root="$BATS_TEST_DIRNAME/.."
   local tmp
   tmp="$(mktemp)"
@@ -15507,7 +15507,7 @@ EOF
   rm -f "$tmp"
 }
 
-@test "DEV-122 @smoke DIA-005: Default assess exits 0 on drift" {
+@test "DEV-122 DIA-005: Default assess exits 0 on drift" {
   local root="$BATS_TEST_DIRNAME/.."
   run bash "$root/docs/agtoosa-drift-assess.sh" \
     --baseline "$root/tests/fixtures/drift-assess/baseline-v1.json" \
@@ -15525,7 +15525,7 @@ EOF
   [ "$status" -eq 1 ]
 }
 
-@test "DEV-122 @smoke DIA-007: Measurement block cites fixture cases only" {
+@test "DEV-122 DIA-007: Measurement block cites fixture cases only" {
   local root="$BATS_TEST_DIRNAME/.."
   local tmp
   tmp="$(mktemp)"
@@ -15542,7 +15542,7 @@ EOF
   rm -f "$tmp"
 }
 
-@test "DEV-122 @smoke DIA-008: Context compile emits valid JSON" {
+@test "DEV-122 DIA-008: Context compile emits valid JSON" {
   local root="$BATS_TEST_DIRNAME/.."
   local tmp
   tmp="$(mktemp)"
@@ -15598,7 +15598,7 @@ EOF
   [[ "$output" == *"Docs/AgToosa_Change_Aware_Delivery.md"* ]]
 }
 
-@test "DEV-122 @smoke DIA-012: Pilot context-compilation validates" {
+@test "DEV-122 DIA-012: Pilot context-compilation validates" {
   local root="$BATS_TEST_DIRNAME/.."
   [ -f "$root/tests/fixtures/drift-assess/context-compilation-DEV-120.json" ]
   run bash -c 'source "'"$root"'/lib/drift.sh"; drift_validate_context_compilation "'"$root"'/tests/fixtures/drift-assess/context-compilation-DEV-120.json"'
@@ -15637,7 +15637,7 @@ EOF
 
 # -- DEV-120 ship regression (SR-001) --------------------------------
 
-@test "DEV-120 @regression @smoke SR-001: changelog and DEV-120 artifacts exist" {
+@test "DEV-120 @regression SR-001: changelog and DEV-120 artifacts exist" {
   local _sr_story="DEV-120"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -15653,7 +15653,7 @@ EOF
 
 # -- DEV-122 ship regression (SR-001) --------------------------------
 
-@test "DEV-122 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-122 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-122"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -15679,7 +15679,7 @@ EOF
 
 # -- DEV-123: Guarded Portable Execution (GPE-001–GPE-012) ---------------------
 
-@test "DEV-123 @smoke GPE-001: Contract defines policy matrix and claim boundaries" {
+@test "DEV-123 GPE-001: Contract defines policy matrix and claim boundaries" {
   local root="$BATS_TEST_DIRNAME/.."
   local f
   for f in "$root/docs/AgToosa_Guarded_Portable_Execution.md" "$root/template/Docs/AgToosa_Guarded_Portable_Execution.md"; do
@@ -15692,7 +15692,7 @@ EOF
   done
 }
 
-@test "DEV-123 @smoke GPE-002: Execution capsule schema validates fixture" {
+@test "DEV-123 GPE-002: Execution capsule schema validates fixture" {
   local root="$BATS_TEST_DIRNAME/.."
   [ -f "$root/data/contracts/execution-capsule-v1.schema.json" ]
   [ -f "$root/tests/fixtures/capsule/capsule-v1.json" ]
@@ -15700,7 +15700,7 @@ EOF
   [ "$status" -eq 0 ]
 }
 
-@test "DEV-123 @smoke GPE-003: Capsule pack emits valid manifest on handoff fixture" {
+@test "DEV-123 GPE-003: Capsule pack emits valid manifest on handoff fixture" {
   local root="$BATS_TEST_DIRNAME/.."
   local tmp
   tmp="$(mktemp)"
@@ -15716,14 +15716,14 @@ EOF
   rm -f "$tmp"
 }
 
-@test "DEV-123 @smoke GPE-004: Policy checks cite fixture cases only" {
+@test "DEV-123 GPE-004: Policy checks cite fixture cases only" {
   local root="$BATS_TEST_DIRNAME/.."
   local f="$root/docs/AgToosa_Guarded_Portable_Execution.md"
   grep -qiE 'fixture|declarative' "$f"
   ! grep -qi 'live sandbox telemetry' "$f"
 }
 
-@test "DEV-123 @smoke GPE-005: Default verify exits 0 on policy warning fixture" {
+@test "DEV-123 GPE-005: Default verify exits 0 on policy warning fixture" {
   local root="$BATS_TEST_DIRNAME/.."
   run bash "$root/docs/agtoosa-capsule-verify.sh" \
     --capsule "$root/tests/fixtures/capsule/policy-violation.json"
@@ -15742,7 +15742,7 @@ EOF
   [ "$status" -eq 1 ]
 }
 
-@test "DEV-123 @smoke GPE-007: Return validator accepts valid capsule-return pair" {
+@test "DEV-123 GPE-007: Return validator accepts valid capsule-return pair" {
   local root="$BATS_TEST_DIRNAME/.."
   run bash "$root/docs/agtoosa-capsule-return.sh" \
     --capsule "$root/tests/fixtures/capsule/valid-minimal.json" \
@@ -15771,7 +15771,7 @@ EOF
   grep -q "agtoosa-capsule-return.sh" "$root/docs/AgToosa_Import.md"
 }
 
-@test "DEV-123 @smoke GPE-010: Forbidden path return marks import not ready" {
+@test "DEV-123 GPE-010: Forbidden path return marks import not ready" {
   local root="$BATS_TEST_DIRNAME/.."
   run bash "$root/docs/agtoosa-capsule-return.sh" \
     --capsule "$root/tests/fixtures/capsule/valid-minimal.json" \
@@ -15796,7 +15796,7 @@ EOF
   [[ "$output" == *"Docs/AgToosa_Guarded_Portable_Execution.md"* ]]
 }
 
-@test "DEV-123 @smoke GPE-012: Pilot execution-capsule validates" {
+@test "DEV-123 GPE-012: Pilot execution-capsule validates" {
   local root="$BATS_TEST_DIRNAME/.."
   [ -f "$root/tests/fixtures/capsule/execution-capsule-DEV-120.json" ]
   run bash "$root/docs/agtoosa-capsule-verify.sh" \
@@ -15807,7 +15807,7 @@ EOF
 
 # -- DEV-123 ship regression (SR-001) --------------------------------
 
-@test "DEV-123 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-123 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-123"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -15833,7 +15833,7 @@ EOF
 
 # -- DEV-124: Cross-Framework Interchange (CFI-001–CFI-012) ------------------
 
-@test "DEV-124 @smoke CFI-001: Contract defines manifest, loss-report, and authority boundaries" {
+@test "DEV-124 CFI-001: Contract defines manifest, loss-report, and authority boundaries" {
   local root="$BATS_TEST_DIRNAME/.."
   local f
   for f in "$root/docs/AgToosa_Cross_Framework_Interchange.md" "$root/template/Docs/AgToosa_Cross_Framework_Interchange.md"; do
@@ -15845,7 +15845,7 @@ EOF
   done
 }
 
-@test "DEV-124 @smoke CFI-002: Interchange manifest schema validates fixture" {
+@test "DEV-124 CFI-002: Interchange manifest schema validates fixture" {
   local root="$BATS_TEST_DIRNAME/.."
   run python3 - "$root/tests/fixtures/interchange/manifest-v1.json" "$root" <<'PY'
 import subprocess, sys
@@ -15858,7 +15858,7 @@ PY
   grep -q '"story_id": "DEV-124"' "$root/tests/fixtures/interchange/manifest-v1.json"
 }
 
-@test "DEV-124 @smoke CFI-003: Export emits manifest and framework artifact on story fixture" {
+@test "DEV-124 CFI-003: Export emits manifest and framework artifact on story fixture" {
   local root="$BATS_TEST_DIRNAME/.."
   local tmp manifest artifact
   tmp="$(mktemp -d)"
@@ -15875,7 +15875,7 @@ PY
   rm -rf "$tmp"
 }
 
-@test "DEV-124 @smoke CFI-004: Import emits manifest and loss report on framework fixture" {
+@test "DEV-124 CFI-004: Import emits manifest and loss report on framework fixture" {
   local root tmp manifest loss
   root="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
   tmp="$(mktemp -d)"
@@ -15893,7 +15893,7 @@ PY
   rm -rf "$tmp"
 }
 
-@test "DEV-124 @smoke CFI-005: Loss report records unmappable fields with severity" {
+@test "DEV-124 CFI-005: Loss report records unmappable fields with severity" {
   local root="$BATS_TEST_DIRNAME/.."
   run bash -c "source '$root/lib/interchange.sh' && interchange_validate_loss_report '$root/tests/fixtures/interchange/loss-low.json'"
   [ "$status" -eq 0 ]
@@ -15901,7 +15901,7 @@ PY
   grep -qi 'fixture' "$root/docs/AgToosa_Cross_Framework_Interchange.md"
 }
 
-@test "DEV-124 @smoke CFI-006: Default assess exits 0 on low-severity loss warnings" {
+@test "DEV-124 CFI-006: Default assess exits 0 on low-severity loss warnings" {
   local root="$BATS_TEST_DIRNAME/.."
   run bash "$root/docs/agtoosa-interchange-assess.sh" \
     --loss-report "$root/tests/fixtures/interchange/loss-low.json"
@@ -15939,7 +15939,7 @@ PY
   done
 }
 
-@test "DEV-124 @smoke CFI-010: Interchange scripts do not mutate Master-Plan" {
+@test "DEV-124 CFI-010: Interchange scripts do not mutate Master-Plan" {
   local root tmp manifest loss
   root="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
   tmp="$(mktemp -d)"
@@ -15971,7 +15971,7 @@ PY
   [[ "$output" == *"Docs/AgToosa_Cross_Framework_Interchange.md"* ]]
 }
 
-@test "DEV-124 @smoke CFI-012: Pilot interchange manifest validates" {
+@test "DEV-124 CFI-012: Pilot interchange manifest validates" {
   local root="$BATS_TEST_DIRNAME/.."
   [ -f "$root/tests/fixtures/interchange/interchange-manifest-DEV-120.json" ]
   run bash -c "source '$root/lib/interchange.sh' && interchange_validate_manifest '$root' '$root/tests/fixtures/interchange/interchange-manifest-DEV-120.json'"
@@ -15981,7 +15981,7 @@ PY
 
 # -- DEV-124 ship regression (SR-001) --------------------------------
 
-@test "DEV-124 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-124 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-124"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -16092,7 +16092,7 @@ PY
 
 # -- DEV-128 ship regression (SR-001) ---------------------------------
 
-@test "DEV-128 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-128 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-128"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -16115,7 +16115,7 @@ PY
   grep -q '| ship |' "$root/docs/archived/evidence-DEV-128.md"
 }
 
-@test "DEV-129 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-129 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-129"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -16177,7 +16177,7 @@ PY
   [ "$status" -eq 0 ]
 }
 
-@test "DEV-130 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-130 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-130"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -16234,7 +16234,7 @@ PY
   grep -q "gh release create" "$advanced"
 }
 
-@test "DEV-131 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-131 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-131"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -16259,7 +16259,7 @@ PY
 
 # -- DEV-132: Preserve evidence JSONL on re-install/update (EVJ-001–EVJ-006) ----
 
-@test "EVJ-001 @smoke: re-install preserves custom Docs/agtoosa-evidence.jsonl" {
+@test "EVJ-001 @regression: re-install preserves custom Docs/agtoosa-evidence.jsonl" {
   run bash "$SCRIPT" --path "$TEST_PROJECT" --platforms claude --yes < /dev/null
   [ "$status" -eq 0 ]
   echo '{"story":"DEV-099","phase":"review"}' > "$TEST_PROJECT/Docs/agtoosa-evidence.jsonl"
@@ -16269,7 +16269,7 @@ PY
   [ -f "$TEST_PROJECT/Docs/AgToosa_Agent.md" ]
 }
 
-@test "EVJ-002 @smoke: --update preserves Docs/agtoosa-evidence.jsonl" {
+@test "EVJ-002 @regression: --update preserves Docs/agtoosa-evidence.jsonl" {
   run bash -c "printf '$TEST_PROJECT\n3\nY\n' | bash '$SCRIPT'"
   [ "$status" -eq 0 ]
   echo '{"story":"DEV-100","phase":"ship"}' > "$TEST_PROJECT/Docs/agtoosa-evidence.jsonl"
@@ -16335,7 +16335,7 @@ PY
   [[ "$output" == "preserve|project-owned state preserved" ]]
 }
 
-@test "DEV-132 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-132 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-132"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -16358,7 +16358,7 @@ PY
 
 # -- DEV-133: GitHub branch hygiene for cursor/* agent sprawl (BRH-001–006) ----
 
-@test "BRH-001 @smoke: cleanup script exists; --dry-run is default; --help works offline" {
+@test "BRH-001: cleanup script exists; --dry-run is default; --help works offline" {
   local root="$BATS_TEST_DIRNAME/.."
   local script="$root/scripts/cleanup-github-branches.sh"
   [ -f "$script" ]
@@ -16378,7 +16378,7 @@ PY
   grep -q -- '--prefix' "$script"
 }
 
-@test "BRH-003 @smoke: denylist blocks main and master from deletion eligibility" {
+@test "BRH-003: denylist blocks main and master from deletion eligibility" {
   local root="$BATS_TEST_DIRNAME/.."
   run bash -c '
     source "'"$root"'/scripts/cleanup-github-branches.sh"
@@ -16418,7 +16418,7 @@ PY
   grep -q -- '--apply' "$f"
 }
 
-@test "BRH-006 @smoke: BRH contract surfaces present for ship regression" {
+@test "BRH-006: BRH contract surfaces present for ship regression" {
   local root="$BATS_TEST_DIRNAME/.."
   [ -f "$root/scripts/cleanup-github-branches.sh" ]
   [ -f "$root/.github/workflows/branch-hygiene.yml" ]
@@ -16427,7 +16427,7 @@ PY
   grep -q 'BRH-001' "$root/docs/archived/testplans/AgToosa_TestPlan-DEV-133.md"
 }
 
-@test "DEV-133 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-133 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-133"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -16456,13 +16456,13 @@ PY
 # have no remaining subject in this repo; MED-003 is kept, updated to check
 # the Release URL instead of the local relative path.
 
-@test "DEV-134 @smoke MED-003: README references published hero GIF assets" {
+@test "DEV-134 MED-003: README references published hero GIF assets" {
   local readme="$BATS_TEST_DIRNAME/../README.md"
   local _hero_rel; _hero_rel="$(ship_regression_readme_hero_release)"
   grep -q "releases/download/v${_hero_rel}/agtoosa-hero.gif" "$readme"
 }
 
-@test "DEV-134 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-134 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-134"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -16485,7 +16485,7 @@ PY
 
 # -- DEV-135: NL continuation → /agtoosa-next (NLX-001–008) --------------------
 
-@test "DEV-135 @smoke NLX-001: Agent defines PROGRESS class and Continuation Context Contract" {
+@test "DEV-135 NLX-001: Agent defines PROGRESS class and Continuation Context Contract" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'PROGRESS' "$root/docs/AgToosa_Agent.md"
   grep -q 'PROGRESS' "$root/template/Docs/AgToosa_Agent.md"
@@ -16494,7 +16494,7 @@ PY
   grep -q 'Compass: progress' "$root/docs/AgToosa_Agent.md"
 }
 
-@test "DEV-135 @smoke NLX-002: AgToosa_Next documents PROGRESS continuation examples" {
+@test "DEV-135 NLX-002: AgToosa_Next documents PROGRESS continuation examples" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'PROGRESS' "$root/docs/AgToosa_Next.md"
   grep -q 'PROGRESS' "$root/template/Docs/AgToosa_Next.md"
@@ -16537,7 +16537,7 @@ PY
   ! grep -qi 'always chain on okay' "$root/docs/AgToosa_Next.md"
 }
 
-@test "DEV-135 @smoke NLX-008: Review BLOCKED routing in AgToosa_Next Step 1b" {
+@test "DEV-135 NLX-008: Review BLOCKED routing in AgToosa_Next Step 1b" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'Step 1b' "$root/docs/AgToosa_Next.md"
   grep -q 'Step 1b' "$root/template/Docs/AgToosa_Next.md"
@@ -16545,7 +16545,7 @@ PY
   grep -q 'not.*`/agtoosa-ship`' "$root/docs/AgToosa_Next.md"
 }
 
-@test "DEV-135 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-135 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-135"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -16566,7 +16566,7 @@ PY
   [ -f "$root/docs/archived/review-DEV-135.md" ]
 }
 
-@test "DEV-136 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-136 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-136"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -16587,7 +16587,7 @@ PY
   [ -f "$root/docs/archived/review-DEV-136.md" ]
 }
 
-@test "DEV-137 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-137 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-137"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -16608,7 +16608,7 @@ PY
   [ -f "$root/docs/archived/review-DEV-137.md" ]
 }
 
-@test "DEV-138 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-138 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-138"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -16629,7 +16629,7 @@ PY
   [ -f "$root/docs/archived/review-DEV-138.md" ]
 }
 
-@test "DEV-139 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-139 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-139"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -16837,7 +16837,7 @@ PY
 
 # ── DEV-147: Tracker CI Publish Hardening (GIP-001–GIP-010) ───────────────────
 
-@test "DEV-147 @smoke GIP-001: issues-sync dry-run prints deterministic manifest rows" {
+@test "DEV-147 GIP-001: issues-sync dry-run prints deterministic manifest rows" {
   local fixture="$BATS_TEST_DIRNAME/fixtures/tracker-sync/project"
   local fake_bin="$TEST_PROJECT/gip-fake-bin"
   mkdir -p "$fake_bin"
@@ -16851,7 +16851,7 @@ PY
   [ "$out1" = "$out2" ]
 }
 
-@test "DEV-147 @smoke GIP-002: issues-sync missing gh exits before manifest processing" {
+@test "DEV-147 GIP-002: issues-sync missing gh exits before manifest processing" {
   local fixture="$BATS_TEST_DIRNAME/fixtures/tracker-sync/project"
   run env GH_CMD="gh-does-not-exist-gip002" bash "$BATS_TEST_DIRNAME/../scripts/agtoosa-issues-sync.sh" --dry-run --path "$fixture"
   [ "$status" -ne 0 ]
@@ -17011,7 +17011,7 @@ PY
   [ "$status" -eq 0 ]
 }
 
-@test "DEV-147 @smoke GIP-010: issues-sync dry-run preserves AGTOOSA-ROADMAP markers" {
+@test "DEV-147 GIP-010: issues-sync dry-run preserves AGTOOSA-ROADMAP markers" {
   local src="$BATS_TEST_DIRNAME/fixtures/tracker-sync/project"
   local proj="$TEST_PROJECT/gip-marker-proj"
   mkdir -p "$proj/docs"
@@ -17030,7 +17030,7 @@ PY
 
 # -- DEV-140: Help vs Next disambiguation (NLX-009–012) -------------------------
 
-@test "DEV-140 @smoke NLX-009: Agent documents PROGRESS vs help-next disambiguation" {
+@test "DEV-140 NLX-009: Agent documents PROGRESS vs help-next disambiguation" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'PROGRESS vs `/agtoosa-help next` disambiguation' "$root/docs/AgToosa_Agent.md"
   grep -q 'PROGRESS vs `/agtoosa-help next` disambiguation' "$root/template/Docs/AgToosa_Agent.md"
@@ -17038,7 +17038,7 @@ PY
   grep -q 'Anti-pattern' "$root/template/Docs/AgToosa_Agent.md"
 }
 
-@test "DEV-140 @smoke NLX-010: AgToosa_Next documents forbidden closure anti-patterns" {
+@test "DEV-140 NLX-010: AgToosa_Next documents forbidden closure anti-patterns" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q 'Forbidden closure anti-patterns' "$root/docs/AgToosa_Next.md"
   grep -q 'Forbidden closure anti-patterns' "$root/template/Docs/AgToosa_Next.md"
@@ -17056,7 +17056,7 @@ PY
   grep -q 'Never.*substitute `/agtoosa-help next`' "$root/template/.codex/skills/agtoosa-next/SKILL.md"
 }
 
-@test "DEV-140 @smoke NLX-012: progress-continuation-proof BCL scenario in corpus" {
+@test "DEV-140 NLX-012: progress-continuation-proof BCL scenario in corpus" {
   local root="$BATS_TEST_DIRNAME/.."
   [ -f "$root/data/scenarios/progress-continuation-proof.json" ]
   grep -q 'progress-continuation-proof' "$root/data/scenarios/corpus-v1.json"
@@ -17075,7 +17075,7 @@ PY
   grep -q 'DEV-140' "$root/docs/adr/ADR-019-agtoosa-next-dispatcher.md"
 }
 
-@test "DEV-140 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-140 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-140"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -17194,7 +17194,7 @@ PY
   [ "$status" -eq 0 ]
 }
 
-@test "DEV-141 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-141 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-141"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -17217,7 +17217,7 @@ PY
 
 # ── DEV-142: GitHub Surface Audit & Community Profile (GSA-001–GSA-010) ─────
 
-@test "DEV-142 @smoke GSA-001: surface manifest schema is valid" {
+@test "DEV-142 GSA-001: surface manifest schema is valid" {
   local root="$BATS_TEST_DIRNAME/.."
   local manifest="$root/docs/github-surface-manifest.json"
   [ -f "$manifest" ]
@@ -17298,7 +17298,7 @@ PY
   grep -q 'deploy-pages' "$wf"
 }
 
-@test "DEV-142 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-142 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-142"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -17427,7 +17427,7 @@ PY
   [ "$status" -eq 0 ]
 }
 
-@test "DEV-143 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-143 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-143"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -17439,7 +17439,7 @@ PY
   [ -f "$root/docs/archived/ship-check-DEV-143.md" ]
 }
 
-@test "DEV-144 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-144 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-144"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -17477,7 +17477,7 @@ PY
   [ "$status" -eq 0 ]
 }
 
-@test "DEV-145 @smoke TBA-002: Apply without --yes is dry-run only" {
+@test "DEV-145 TBA-002: Apply without --yes is dry-run only" {
   local src="$BATS_TEST_DIRNAME/fixtures/tracker-sync/bootstrap-apply/project"
   local proj="$TEST_PROJECT/tba-dry"
   local gh="$BATS_TEST_DIRNAME/fixtures/tracker-sync/discovery/github-issues-fetch.json"
@@ -17550,7 +17550,7 @@ PY
   grep -q 'feat: add OAuth provider' "$proj/docs/Master-Plan.md"
 }
 
-@test "DEV-145 @smoke TBA-005: Allocates next free DEV ID" {
+@test "DEV-145 TBA-005: Allocates next free DEV ID" {
   local src="$BATS_TEST_DIRNAME/fixtures/tracker-sync/bootstrap-apply/project"
   local proj="$TEST_PROJECT/tba-id"
   local gh="$BATS_TEST_DIRNAME/fixtures/tracker-sync/discovery/github-issues-fetch.json"
@@ -17646,7 +17646,7 @@ PY
   [ "$status" -ne 0 ]
 }
 
-@test "DEV-145 @smoke TBA-010: DEV-145 filter suite green" {
+@test "DEV-145 @regression TBA-010: DEV-145 filter suite green" {
   local root="$BATS_TEST_DIRNAME/.."
   grep -q "DEV-145" "$root/tests/agtoosa.bats"
   grep -q "TBA-" "$root/docs/archived/testplans/AgToosa_TestPlan-DEV-145.md"
@@ -17655,7 +17655,7 @@ PY
   [ "$status" -eq 0 ]
 }
 
-@test "DEV-147 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-147 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-147"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -17675,7 +17675,7 @@ PY
   ship_regression_changelog_has "$root" "0.3.61"
 }
 
-@test "DEV-146 @regression @smoke SR-001: release pins and changelog exist" {
+@test "DEV-146 @regression SR-001: release pins and changelog exist" {
   local _sr_story="DEV-146"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -17696,7 +17696,7 @@ PY
   [ -f "$root/docs/archived/review-DEV-146.md" ]
 }
 
-@test "DEV-145 @regression @smoke SR-001: release includes bootstrap apply" {
+@test "DEV-145 @regression SR-001: release includes bootstrap apply" {
   local _sr_story="DEV-145"
   local _sr_ver; _sr_ver="$(ship_regression_ver "$_sr_story")"
   local _sr_next; _sr_next="$(ship_regression_next_ver "$_sr_story" 2>/dev/null || true)"
@@ -17708,7 +17708,7 @@ PY
 
 # ── DEV-150: Corporate Runtime Release Asset (RTA-001–RTA-006) ─────────────────
 
-@test "DEV-150 @smoke RTA-001: runtime pack contains exactly agtoosa.sh, agtoosa.ps1, lib/, template/ at root" {
+@test "DEV-150 RTA-001: runtime pack contains exactly agtoosa.sh, agtoosa.ps1, lib/, template/ at root" {
   local root="$BATS_TEST_DIRNAME/.."
   local pack_script="$root/scripts/pack-runtime.sh"
   local out_dir="$TEST_PROJECT/pack-out"
@@ -17754,14 +17754,14 @@ PY
   ! grep -qE '^(tests/|\.github/|CHANGELOG\.md$|docs/|packaging/|\.git/)' <<< "$listing"
 }
 
-@test "DEV-150 @smoke RTA-004: release workflow packs runtime tarball and appends its digest to SHA256SUMS" {
+@test "DEV-150 RTA-004: release workflow packs runtime tarball and appends its digest to SHA256SUMS" {
   local wf="$BATS_TEST_DIRNAME/../.github/workflows/release-advanced.yml"
   [ -f "$wf" ]
   grep -q 'pack-runtime.sh' "$wf"
   grep -qE 'sha256sum.*agtoosa-runtime.*SHA256SUMS|sha256sum.*>>\s*SHA256SUMS' "$wf"
 }
 
-@test "DEV-150 @smoke RTA-005: readme-reference corporate section prefers runtime tarball over source archive" {
+@test "DEV-150 RTA-005: readme-reference corporate section prefers runtime tarball over source archive" {
   local doc="$BATS_TEST_DIRNAME/../docs/guides/readme-reference.md"
   [ -f "$doc" ]
   # Must be a concrete download instruction, not just the old "Roadmap" aside.
