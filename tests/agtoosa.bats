@@ -15079,7 +15079,9 @@ EOF
   [ -f "$root/lib/transaction.sh" ]
   grep -q 'transaction-recover' "$root/agtoosa.sh"
   grep -q 'transaction-status' "$root/agtoosa.sh"
-  grep -q '\.agtoosa/transactions' "$root/template/.gitignore"
+  # Operational gitignore block (DEV-144) replaced template/.gitignore; `.agtoosa/` covers transactions/.
+  grep -q "'.agtoosa/'" "$root/lib/gitignore.sh"
+  grep -q '\.agtoosa/transactions' "$root/lib/transaction.sh"
 }
 
 # -- DEV-127 ship regression (SR-001) --------------------------------
