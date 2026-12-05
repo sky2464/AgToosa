@@ -236,8 +236,8 @@ Conflict playbook: _DEV-150 + DEV-151 active for v0.3.63; demand-gated DEV-057 d
 | DEV-147 | Chore: Tracker CI Publish Hardening | Chore | S | DEV-139 / DEV-051 | P1 | 🏁 Shipped — v0.3.60 |
 | DEV-148 | Fix: One-Line Install Fails on Fresh Windows/macOS | Fix | M | DEV-001 / DEV-111 | P0 | 🏁 Shipped — v0.3.60 (#89 closed) |
 | DEV-149 | Fix: Issues-Sync Dry-Run README Corruption | Fix | S | DEV-139 / DEV-147 | P0 | 🏁 Shipped — v0.3.60 |
-| DEV-150 | Feature: Corporate Runtime Release Asset | Feature | M | DEV-001 / DEV-148 | P0 | 🟦 Todo — Spec Approved |
-| DEV-151 | Chore: Tracker Publish CI Automation | Chore | S | DEV-139 / DEV-147 | P1 | 🟦 Todo — Spec Approved |
+| DEV-150 | Feature: Corporate Runtime Release Asset | Feature | M | DEV-001 / DEV-148 | P0 | 🏁 Shipped — v0.3.63 (PR #128) |
+| DEV-151 | Chore: Tracker Publish CI Automation | Chore | S | DEV-139 / DEV-147 | P1 | 🏁 Shipped — v0.3.63 (PR #129) |
 | DEV-154 | Chore: Fix PR Hygiene Checks Stale Label-Event Gate | Chore | S | DEV-004 | P2 | ✅ Done — Merged to main (PR #158, closes #156), awaiting next release |
 | DEV-155 | Fix: Cross-Platform Fallback Guidance for Unrecognized `/agtoosa-*` Commands | Fix | S | DEV-004 | P1 | ✅ Done — Merged to main (PR #145), awaiting next release |
 | DEV-139 | Feature: GitHub Issues PM Bridge (Phased B) | Feature | L | DEV-051 / DEV-004 | P1 | 🏁 Shipped — v0.3.52 |
