@@ -24,7 +24,7 @@
 | ID | Title | Type | Estimate | Status | Tasks Done |
 |----|-------|------|----------|--------|-----------|
 | DEV-152 | Chore: Bats Cleanup & Version Pin Consolidation | Chore | S | 🔍 In Review | 5/5 |
-| DEV-153 | Feature: Bats Tiering & Smoke-Set Extraction | Feature | M | 🟦 Todo — Spec Ready for Approval (human review pending) | 0/5 |
+| DEV-153 | Feature: Bats Tiering & Smoke-Set Extraction | Feature | M | ✅ Done — Smoke tier 70 tests, @regression tier, CI + docs updated | 5/5 |
 | DEV-155 | Fix: Cross-Platform Fallback Guidance for Unrecognized `/agtoosa-*` Commands | Fix | S | ✅ Done — Merged to main (PR #145), awaiting next release | 6/6 |
 
 <!-- Archived to docs/archived/cycle-2026-08-01-release-5.3.60.md (DEV-147 + DEV-148 + DEV-149 v5.3.60) -->
@@ -154,11 +154,11 @@ Status key: ⬜ Backlog · 🟦 Todo · 🟨 In Progress · ✅ Done · 🚫 Blo
 
 ### DEV-153 — Bats Tiering & Smoke-Set Extraction
 
-- [ ] 1. Analyze current @smoke tags; categorize by speed — _AC-001_
-- [ ] 2. Re-tag smoke-set (trim 228 → 75 tests) — _AC-001_
-- [ ] 3. Create @regression tier (103+ ship wave tests) — _AC-002_
-- [ ] 4. Update CI workflows (PR: smoke; main/release: full/regression) — _AC-004_
-- [ ] 5. Document parallelization in TestPlan.md — _AC-005_
+- [x] 1. Analyze current @smoke tags; categorize by speed — _AC-001_
+- [x] 2. Re-tag smoke-set (trim 228 → 75 tests) — _AC-001_
+- [x] 3. Create @regression tier (103+ ship wave tests) — _AC-002_
+- [x] 4. Update CI workflows (PR: smoke; main/release: full/regression) — _AC-004_
+- [x] 5. Document parallelization in TestPlan.md — _AC-005_
 
 ### DEV-155 — Cross-Platform Fallback Guidance for Unrecognized `/agtoosa-*` Commands
 
