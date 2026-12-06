@@ -5,6 +5,30 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version
 
 ---
 
+## [0.3.64] — 2026-12-06
+
+Patch release: bats tiering and version-pin consolidation (DEV-152, DEV-153), PR hygiene label fix (DEV-154), unrecognized-command fallback guidance (DEV-155), and Issues sync fixes.
+
+### Changed
+
+- **DEV-153 — Bats tiering & smoke-set extraction.** `@smoke` trimmed from 230 to 70 fast tests (~20s sequential); slow integration tests moved to the `@regression` tier. PR CI and `scripts/test-fast.sh` now run `bats tests/agtoosa.bats -f '@smoke'`; pushes to `main` also run `-f '@regression'`. See `docs/AgToosa_TestPlan.md`.
+- **DEV-152 — Bats version-pin consolidation.** Ship-regression release versions moved to `tests/fixtures/ship-regression-versions.tsv` with helpers in `tests/lib/ship-regression.bash`; ship-wave SR tests tagged `@regression`; BCP-001–BCP-005 contract tests added. Maintainer loop: `bats tests/agtoosa.bats -f 'DEV-152|BCP-'`.
+- **CI validate job and maintainer fast path share a curated smoke filter (#146).** `.github/workflows/ci.yml` and `scripts/test-fast.sh` run `bats tests/agtoosa.bats -f '@smoke (BCL|PN|WP2|ACC|NET|PSP|CORE)'` instead of the full `@smoke` tag set (~230 tests). Maintainer guide documents the split, `pip install -r .github/requirements-dev.txt` for local BCL/jsonschema parity, Windows `windows-smoke` job, and the 5.x→0.x version-scheme exception in `lib/version.sh` / `lib/migrate.sh`.
+
+### Fixed
+
+- **Issues sync failed on every Master-Plan push (HTTP 422).** The milestone lookup in `lib/github-issues-sync.sh` listed only open milestones, so a closed milestone with the manifest title was re-created, rejected, and the job stopped before updating any issue. The lookup now includes closed milestones, and issues are assigned to the milestone by number, because `gh issue --milestone` resolves only open milestones. A story whose status says it is awaiting its next release (for example DEV-155 after #179) stays open instead of closing as shipped. Bats: DEV-147 GIP-013, GIP-014.
+- **Dependabot high-severity vulnerabilities in `docs/media/agtoosa-hero` (#141).** Resolved 5 high-severity Dependabot security advisories (`security/dependabot/4`–`8`) in the Remotion media project by bumping `nanoid` (3.3.16 → 3.3.18, fixing GHSA-2v37-7h3g-55p8 / alert 4), `fast-uri` (3.1.5 → 3.1.7, fixing GHSA-5jgf-p345-68v8, GHSA-f65p-4m7j-42xc, GHSA-fph4-wmhf-6fwf, GHSA-jqff-g426-hqxp / alerts 5–8), and `js-yaml` (4.3.1 → 4.3.2, fixing GHSA-2883-xcg3-v3hh). Added `npm` ecosystem updates for `docs/media/agtoosa-hero` to `.github/dependabot.yml` to prevent automated update failures.
+- **PR hygiene label check raced `auto-label.yml` (DEV-154).** `require-labels` now re-fetches the PR's current labels from the GitHub API with a bounded retry instead of trusting the `pull_request` event's label snapshot, which was almost always empty at check time since `auto-label.yml` applies labels moments later on the same event. Bats: DEV-154 T-001–T-003. Closes #156.
+- **ShellCheck Security Scan false positives in `lib/tracker-discover.sh` (#160).** `_resolve_discovery_input`, `tracker_discover`, and `tracker_status_check` each declared a `local items` holding a jq JSON string, colliding by name with the real bash array `items` in `_discover_repo_plan_items` and tripping SC2178/SC2128 across the whole file. Renamed the JSON-string locals to `items_json` to remove the collision; the required weekly `ShellCheck Security Scan` job now passes. Bats: DEV-141 TBS-001–TBS-010, DEV-143 TUS-001–TUS-008 (all green, unchanged behavior).
+- **No fallback guidance when a native `/agtoosa-*` command isn't recognized (DEV-155).** A user hitting `/agtoosa-init` in a Claude surface that doesn't load the CLI's `.claude/commands/` picker (e.g. a web or non-interactive session) had no path forward, even though the underlying `Docs/AgToosa_Init.md` workflow is plain-language and has no CLI dependency. Every platform entry point (`CLAUDE.md`, `.cursorrules`, `.windsurfrules`, `AGENTS.md`, `OPENCODE.md`, `.github/copilot-instructions.md`) now documents a plain-language fallback, the generator's post-install "Next steps" output prints the same tip, and `Docs/AgToosa_Agent.md` → Project Intake Protocol codifies it centrally.
+- **Historical 5.x installs blocked by MAJOR migration wizard on `--update` (dc5d81a regression).** Treating the 5.x→0.x renumbering as a DEV-091 MAJOR delta forced `--accept-breaking` and an interactive confirm for installs still recording `5.x` in `Docs/.agtoosa-version`, even though the downgrade guard already allows that crossing as a normal update. `is_major_migration` now skips the wizard for that path; MWZ bats use a synthetic 0.2.0→1.0.0 major scenario. Bats: UPG-012, UPG-013, MWZ-001–MWZ-010.
+- **Issues sync crashed on every new story (`gh issue create --json`).** `gh issue create` has no `--json` flag, so the sync job printed usage and exited 1 whenever a Master-Plan row needed a new issue. `lib/github-issues-sync.sh` (and the template mirror) now reads the new issue number from the URL that `gh issue create` prints; the mock `gh` used by bats mirrors that output (#193).
+- **Remaining high-severity advisories in `docs/media/agtoosa-hero`.** Two Dependabot update PRs failed because `ws` is pinned to a vulnerable 8.21.0 by `@remotion/renderer`. The media project now overrides `ws` to `^8.23.1` and the lockfile was refreshed (`cross-spawn`, `fast-uri`, `postcss-selector-parser`, `source-map-js`, `terser`, `zod`); `npm audit` reports 0 vulnerabilities and `tsc --noEmit` passes.
+- **README install-pin bats drift.** `README-REF` in `tests/fixtures/ship-regression-versions.tsv` still read `0.3.62` after v0.3.63 updated the README, so the full-suite RMF-001 and INS-001 tests failed. The fixture now tracks the release pin.
+
+---
+
 ## [0.3.63] — 2026-08-24
 
 Feature release: corporate/EDR runtime release asset, plus a version-scheme downgrade-guard fix.
