@@ -71,7 +71,10 @@ github_issues_sync_apply() {
       echo "Updated issue #${existing} (${story_id})"
     else
       local -a create_args=(--title "$title" --body "$body" --label "$labels")
-      new_num=$(_github_issues_sync_gh issue create "${create_args[@]}" --json number --jq .number)
+      # `gh issue create` has no --json flag; it prints the new issue URL, so take the trailing number.
+      local new_url
+      new_url=$(_github_issues_sync_gh issue create "${create_args[@]}")
+      new_num="${new_url##*/}"
       if [[ -n "$milestone_number" ]]; then
         _github_issues_sync_gh api -X PATCH "repos/:owner/:repo/issues/${new_num}" -F milestone="$milestone_number" >/dev/null \
           || echo "Warning: could not set milestone on issue #${new_num} (${story_id})" >&2
