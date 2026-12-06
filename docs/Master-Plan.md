@@ -1,7 +1,7 @@
 # Master-Plan
 
 > **Source of truth for active work.** Completed work lives in `docs/archived/` — see Completed This Cycle for links.
-> **Last updated:** 2026-11-20 (DEV-152 Review ✅ Approved via `/agtoosa-next`)
+> **Last updated:** 2026-12-06 (v0.3.64 release prep — DEV-152–DEV-155 done, awaiting tag)
 
 ## Project Charter
 
@@ -9,9 +9,9 @@
 |-------|-------|
 | Product | `AgToosa` |
 | GitHub repo | `https://github.com/sky2464/AgToosa` |
-| Current phase | Review — DEV-152 approved (v0.3.63 shipped; suggested next patch v0.3.64; DEV-153 spec pending approval) |
-| Milestone | `v0.3.63` (shipped) |
-| Active cycle | DEV-152, DEV-153 |
+| Current phase | Ship — v0.3.64 release prep (DEV-152, DEV-153, DEV-154, DEV-155 merged to main) |
+| Milestone | `v0.3.64` (next) |
+| Active cycle | DEV-152, DEV-153, DEV-155 |
 | Cycle state | Active |
 | Cycle capacity | `8 story points` |
 
@@ -23,8 +23,8 @@
 
 | ID | Title | Type | Estimate | Status | Tasks Done |
 |----|-------|------|----------|--------|-----------|
-| DEV-152 | Chore: Bats Cleanup & Version Pin Consolidation | Chore | S | 🔍 In Review | 5/5 |
-| DEV-153 | Feature: Bats Tiering & Smoke-Set Extraction | Feature | M | ✅ Done — Smoke tier 70 tests, @regression tier, CI + docs updated | 5/5 |
+| DEV-152 | Chore: Bats Cleanup & Version Pin Consolidation | Chore | S | ✅ Done — Review approved 2026-11-20, merged to main (PR #187), awaiting next release | 5/5 |
+| DEV-153 | Feature: Bats Tiering & Smoke-Set Extraction | Feature | M | ✅ Done — Smoke tier 70 tests, @regression tier, CI + docs updated; merged to main (PR #191), awaiting next release | 5/5 |
 | DEV-155 | Fix: Cross-Platform Fallback Guidance for Unrecognized `/agtoosa-*` Commands | Fix | S | ✅ Done — Merged to main (PR #145), awaiting next release | 6/6 |
 
 <!-- Archived to docs/archived/cycle-2026-08-01-release-5.3.60.md (DEV-147 + DEV-148 + DEV-149 v5.3.60) -->
@@ -545,6 +545,7 @@ Conflict playbook: _DEV-150 + DEV-151 active for v0.3.63; demand-gated DEV-057 d
 
 | Date | Event | By |
 |------|-------|----|
+| 2026-12-06 14:30 | 🧹 Release prep v0.3.64 — Active Cycle drift fixed: DEV-152 still read "🔍 In Review" after its 2026-11-20 approval and merge (PR #187), and DEV-153 lacked the "awaiting next release" marker the Issues sync needs to keep its issue open until a tag ships. Version bumped to 0.3.64 across `agtoosa.sh`, `agtoosa.ps1`, npm/Homebrew packaging, README and install guides; `[Unreleased]` CHANGELOG moved to `[0.3.64]`. Also removed stray `docs/temp.md` and cleared the `docs/media/agtoosa-hero` Dependabot failures (`ws` override). Release not yet tagged. | AgToosa |
 | 2026-11-20 05:48 | ✅ /agtoosa-review — Review ✅ Approved — DEV-152 — PASS, 0 critical, 2 warnings (brittle BCP line windows; `bats --compile` is not a flag in this bats-core). BCP-001–BCP-005 passed on main. Suggested release v0.3.64. | AgToosa |
 | 2026-11-20 05:44 | 🔍 /agtoosa-review — Review 🔍 Started — DEV-152 — 4-persona review running. | AgToosa |
 | 2026-09-10 02:16 | 🧹 Master-Plan drift fix (#166) — DEV-154 and DEV-155 status rows still read pre-merge state though both PRs are already on `main`: DEV-154 said "PR open ..., pending merge" (PR #158 merged), DEV-155 said "Todo — Build Complete" in the Active Cycle and Backlog tables (all 6 subtasks checked, PR #145 merged 2026-09-07). Both now read "✅ Done — Merged to main ..., awaiting next release" — not "🏁 Shipped", since no tagged release has cut since v0.3.63 and every other Shipped row here points at a real version. Header `Last updated` line refreshed to match. | AgToosa |

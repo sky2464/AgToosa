@@ -32,5 +32,8 @@
   "devDependencies": {
     "@types/react": "^18.3.3",
     "typescript": "^5.5.4"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
   }
 }
