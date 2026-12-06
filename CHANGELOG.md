@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version
 
 ## [Unreleased]
 
+### Fixed
+
+- **Issues sync failed creating the first issue for a story (`could not add label`).** Every story gets its own `agtoosa:DEV-NNN` upsert label, and `gh issue create --label` refuses labels that do not exist yet, so the sync job exited 1 on the first new story after #193. `lib/github-issues-sync.sh` (and the template mirror) now creates each label before using it. Bats: DEV-147 GIP-015.
+
 ---
 
 ## [0.3.64] — 2026-12-06
