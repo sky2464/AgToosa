@@ -16953,6 +16953,27 @@ PY
   grep -q 'issues/55 -F milestone=77' "$log"
 }
 
+@test "DEV-147 GIP-015: upsert labels are created before a new issue is created" {
+  local fixture="$BATS_TEST_DIRNAME/fixtures/tracker-sync/project-shipped"
+  local fake_bin="$TEST_PROJECT/gip-label-bin"
+  local log="$TEST_PROJECT/gip-label.log"
+  mkdir -p "$fake_bin"
+  cp "$BATS_TEST_DIRNAME/fixtures/tracker-sync/issues-sync/mock-gh.sh" "$fake_bin/gh"
+  chmod +x "$fake_bin/gh"
+  : >"$log"
+  run env PATH="$fake_bin:$PATH" GH_MOCK_LOG="$log" \
+    bash "$BATS_TEST_DIRNAME/../scripts/agtoosa-issues-sync.sh" --path "$fixture"
+  [ "$status" -eq 0 ]
+  # gh issue create --label fails on a label that does not exist yet, so the
+  # story's upsert label must be created first.
+  local label_line create_line
+  label_line="$(grep -n '^gh label create agtoosa:' "$log" | head -n1 | cut -d: -f1)"
+  create_line="$(grep -n '^gh issue create' "$log" | head -n1 | cut -d: -f1)"
+  [[ -n "$label_line" ]]
+  [[ -n "$create_line" ]]
+  [[ "$label_line" -lt "$create_line" ]]
+}
+
 @test "DEV-147 GIP-014: only stories awaiting a release stay open; shipped and done stories still close" {
   local root="$BATS_TEST_DIRNAME/.."
   local _live; _live="$(agtoosa_live_version "$root")"
