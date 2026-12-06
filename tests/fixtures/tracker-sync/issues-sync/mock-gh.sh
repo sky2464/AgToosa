@@ -62,7 +62,8 @@ if [[ "${1:-}" == "issue" ]]; then
       _apply_jq "$payload" "$jq_filter"
       ;;
     create)
-      _apply_jq '{"number": 1001}' "$jq_filter"
+      # Real `gh issue create` prints the new issue URL (it has no --json flag).
+      echo "https://github.com/example/repo/issues/1001"
       ;;
     edit|close|reopen)
       exit 0
