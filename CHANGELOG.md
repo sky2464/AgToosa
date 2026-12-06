@@ -30,6 +30,7 @@ Patch release: bats tiering and version-pin consolidation (DEV-152, DEV-153), PR
 - **Issues sync crashed on every new story (`gh issue create --json`).** `gh issue create` has no `--json` flag, so the sync job printed usage and exited 1 whenever a Master-Plan row needed a new issue. `lib/github-issues-sync.sh` (and the template mirror) now reads the new issue number from the URL that `gh issue create` prints; the mock `gh` used by bats mirrors that output (#193).
 - **Remaining high-severity advisories in `docs/media/agtoosa-hero`.** Two Dependabot update PRs failed because `ws` is pinned to a vulnerable 8.21.0 by `@remotion/renderer`. The media project now overrides `ws` to `^8.23.1` and the lockfile was refreshed (`cross-spawn`, `fast-uri`, `postcss-selector-parser`, `source-map-js`, `terser`, `zod`); `npm audit` reports 0 vulnerabilities and `tsc --noEmit` passes.
 - **README install-pin bats drift.** `README-REF` in `tests/fixtures/ship-regression-versions.tsv` still read `0.3.62` after v0.3.63 updated the README, so the full-suite RMF-001 and INS-001 tests failed. The fixture now tracks the release pin.
+- **Issues sync failed creating the first issue for a story (`could not add label`).** Every story gets its own `agtoosa:DEV-NNN` upsert label, and `gh issue create --label` refuses labels that do not exist yet, so the sync job exited 1 on the first new story after #193. `lib/github-issues-sync.sh` (and the template mirror) now creates each label before using it. Bats: DEV-147 GIP-015.
 
 ---
 

@@ -33,6 +33,19 @@ github_issues_sync_dry_run() {
   jq -r '.issues[] | "\(.state)\t\(.upsert_key)\t\(.title)"' "$manifest"
 }
 
+# `gh issue create --label X` fails when label X does not exist yet, and every
+# story gets its own `agtoosa:DEV-NNN` upsert label. Create each label first;
+# `gh label create` errors on labels that already exist, which is fine.
+_github_issues_sync_ensure_labels() {
+  local csv="$1" label
+  local -a names
+  IFS=',' read -r -a names <<<"$csv"
+  for label in "${names[@]}"; do
+    [[ -z "$label" ]] && continue
+    _github_issues_sync_gh label create "$label" >/dev/null 2>&1 || true
+  done
+}
+
 github_issues_sync_apply() {
   local manifest="$1"
   local milestone_title milestone_number issue upsert_key story_id title body state labels existing new_num
@@ -53,6 +66,8 @@ github_issues_sync_apply() {
     body=$(echo "$issue" | jq -r '.body')
     state=$(echo "$issue" | jq -r '.state')
     labels=$(echo "$issue" | jq -r '.labels | join(",")')
+
+    _github_issues_sync_ensure_labels "$labels"
 
     existing=$(_github_issues_sync_gh issue list --label "$upsert_key" --state all --json number --jq '.[0].number' 2>/dev/null || true)
 
