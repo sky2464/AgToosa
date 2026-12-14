@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Pre-retired.** This project is being merged into [AgToosa](https://github.com/sky2464/AgToosa). New work happens there; see the tracking epic [sky2464/AgToosa#242](https://github.com/sky2464/AgToosa/issues/242) and the foundation queue [sky2464/AgToosa#247](https://github.com/sky2464/AgToosa/issues/247). This repo stays readable and will be archived once the migration is done.
+
 # Agtoosa2 🚀
 
 ![Agtoosa — graph-native engineering intelligence](docs/assets/agtoosa-hero.gif)
