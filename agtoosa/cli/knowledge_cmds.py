@@ -91,7 +91,7 @@ def _recorded_runs(root: Path) -> list[dict]:
 
 def cmd_ledger(args: Any, root: Path) -> int:
     caps = [{"family": c.family_id, "tier": c.coverage_tier.value, "backend": c.active_backend.value,
-             "limitations": c.limitations} for c in CAPABILITY_REGISTRY.list_all()]
+             "limitations": c.limitations} for c in CAPABILITY_REGISTRY.list_effective()]
     ledger = cl.build_ledger(caps, _evaluation(), runs=_recorded_runs(root), held_out=_evaluation("heldout_graph"))
     print(json.dumps(ledger, indent=2) if args.json else cl.render_markdown(ledger))
     return 0

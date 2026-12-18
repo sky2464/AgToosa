@@ -285,6 +285,27 @@ class ParserCapabilityRegistry:
             return self._capabilities[self._extension_map[suffix]]
         return None
 
+    def effective(self, family_id: str) -> Optional[LanguageCapability]:
+        """Capability as actually active now (DEV-065): grammar-backed only when the grammar
+        imports for every extension of the family; fallback states never pass as upgraded."""
+        import dataclasses
+        from agtoosa.parser.grammar_adapters import effective_family_status
+        base = self._capabilities.get(family_id)
+        status = effective_family_status(family_id)
+        if base is None or status is None or not status["grammar_extensions"]:
+            return base
+        updated = dataclasses.replace(base, limitations=list(base.limitations))
+        updated.active_backend = ParserBackend.TREE_SITTER
+        updated.supports_nested_functions = True
+        if status["tier"] == "grammar_backed":
+            updated.coverage_tier = CoverageTier.GRAMMAR_BACKED
+        else:
+            updated.limitations.append("Regex fallback still active for: " + ", ".join(status["fallback_extensions"]))
+        return updated
+
+    def list_effective(self) -> List[LanguageCapability]:
+        return [self.effective(c.family_id) for c in self._capabilities.values()]
+
     def list_all(self) -> List[LanguageCapability]:
         return list(self._capabilities.values())
 

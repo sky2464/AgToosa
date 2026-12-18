@@ -881,7 +881,7 @@ def cmd_graph_capabilities(args: Any, workspace_root: Path) -> int:
     import dataclasses
     from agtoosa.parser.capabilities import CAPABILITY_REGISTRY
 
-    caps = CAPABILITY_REGISTRY.list_all()
+    caps = CAPABILITY_REGISTRY.list_effective()
     summary = CAPABILITY_REGISTRY.get_summary()
     as_json = getattr(args, "json", False)
 

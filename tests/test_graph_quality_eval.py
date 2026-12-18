@@ -62,10 +62,18 @@ def test_real_corpus_reports_measured_numbers_and_passes():
     py = res["families"]["python"]
     assert py["nodes"]["tp"] == 5 and py["edges"]["gold_total"] == 8
     ts = res["families"]["typescript"]
-    assert ts["node_precision"] < 1.0, "known TS string/comment ghosts must be reported, not hidden"
-    assert any("fakeInner" in x for x in ts["nodes"]["false_positives"])
-    assert res["families"]["go"]["node_recall"] < 1.0
-    assert "GetStatus" in res["known_gaps"] and "GetStatus" in res["wrong_target_guesses"]
+    from agtoosa.parser.grammar_adapters import grammar_status
+    backed = set(grammar_status()["grammar_extensions"])
+    if ".ts" in backed:  # grammar adapter: string/comment ghosts must be gone
+        assert ts["node_precision"] == 1.0 and ts["nodes"]["known_negatives_hit"] == []
+    else:
+        assert ts["node_precision"] < 1.0, "known TS string/comment ghosts must be reported, not hidden"
+        assert any("fakeInner" in x for x in ts["nodes"]["false_positives"])
+    if ".go" in backed:  # receiver-qualified methods are recovered
+        assert res["families"]["go"]["node_recall"] == 1.0
+    else:
+        assert res["families"]["go"]["node_recall"] < 1.0
+        assert "GetStatus" in res["known_gaps"] and "GetStatus" in res["wrong_target_guesses"]
 
 
 def test_empty_or_missing_manifest_fails(tmp_path):

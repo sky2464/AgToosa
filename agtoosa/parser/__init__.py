@@ -13,6 +13,7 @@ from agtoosa.parser.js_ts_parser import JavaScriptTypeScriptParser
 from agtoosa.parser.doc_parser import MarkdownDocParser
 from agtoosa.parser.polyglot_parser import PolyglotParser
 from agtoosa.parser.frameworks import PrismaParser
+from agtoosa.parser.grammar_adapters import GrammarJsTsParser, GrammarGoParser
 from agtoosa.parser.scanner import scan_workspace
 
 
@@ -22,6 +23,8 @@ class ParserEngine:
     def __init__(self):
         self.parsers: List[BaseParser] = [
             PythonASTParser(),
+            GrammarJsTsParser(),  # optional: can_parse is False without the grammars extra
+            GrammarGoParser(),
             ShellScriptParser(),
             JavaScriptTypeScriptParser(),
             MarkdownDocParser(),
@@ -135,7 +138,10 @@ class ParserEngine:
         """Hash of the parser set, its version and the path-alias configuration."""
         import hashlib
         from agtoosa.parser.resolver import load_path_aliases
+        from agtoosa.parser.grammar_adapters import grammar_status
+        grammars = grammar_status()
         parts = [str(self.PARSER_VERSION)] + sorted(type(p).__name__ for p in self.parsers)
+        parts.append(json.dumps(grammars, sort_keys=True))
         parts.append(json.dumps(load_path_aliases(workspace_root), sort_keys=True))
         return hashlib.sha256("|".join(parts).encode()).hexdigest()[:16]
 
